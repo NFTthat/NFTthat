@@ -10,6 +10,48 @@
   <a href="mailto:nftthatt@gmail.com">Email</a>
 </p>
 
+<!-- ACTIVITY:START -->
+## GitHub activity
+
+<a href="https://github.com/NFTthat"><picture><source media="(prefers-color-scheme: dark)" srcset="visuals/activity/summary-dark.svg"><img src="visuals/activity/summary-light.svg" width="100%" alt="Public repositories, contributions, stars and followers"></picture></a>
+
+<a href="https://github.com/search?q=author%3ANFTthat%20is%3Apr%20is%3Apublic&amp;type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="visuals/activity/pull-requests-dark.svg"><img src="visuals/activity/pull-requests-light.svg" width="100%" alt="Public pull requests and external contributions"></picture></a>
+
+<a href="https://github.com/NFTthat#year-list-container"><picture><source media="(prefers-color-scheme: dark)" srcset="visuals/activity/calendar-dark.svg"><img src="visuals/activity/calendar-light.svg" width="100%" alt="Contribution calendar and monthly activity"></picture></a>
+
+<a href="https://github.com/NFTthat#year-list-container"><picture><source media="(prefers-color-scheme: dark)" srcset="visuals/activity/history-dark.svg"><img src="visuals/activity/history-light.svg" width="100%" alt="Contribution totals by calendar year"></picture></a>
+
+<a href="https://github.com/NFTthat?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="visuals/activity/languages-dark.svg"><img src="visuals/activity/languages-light.svg" width="100%" alt="Language use in public repositories"></picture></a>
+
+<a href="https://nansel.online/#about"><picture><source media="(prefers-color-scheme: dark)" srcset="visuals/activity/focus-dark.svg"><img src="visuals/activity/focus-light.svg" width="100%" alt="Current focus, experience, learning and toolkit"></picture></a>
+
+<details>
+<summary><b>Recent public merges · starred repositories · recent pushes</b></summary>
+
+**Merged pull requests outside my account**
+
+- [docs: set the documentation project name to CollectOSS](https://github.com/chaoss/CollectOSS/pull/628) · chaoss/CollectOSS · 2026-12-17
+- [feat: add Giveth donation button to the TAS homepage](https://github.com/Greenpill9ja/tas-website/pull/22) · Greenpill9ja/tas-website · 2026-12-15
+- [production](https://github.com/Greenpill9ja/tas-website/pull/21) · Greenpill9ja/tas-website · 2026-12-11
+- [Add TAS component reference, partner resources and Giveth button](https://github.com/Greenpill9ja/tas-website/pull/20) · Greenpill9ja/tas-website · 2026-12-11
+- [Add TAS brand identity page and mobile carousels](https://github.com/Greenpill9ja/tas-website/pull/19) · Greenpill9ja/tas-website · 2026-12-01
+
+**Most-starred owned repositories**
+
+No stars were reported for owned public repositories.
+
+**Recently pushed public repositories**
+
+- [portfolio](https://github.com/NFTthat/portfolio)
+- [suture](https://github.com/NFTthat/suture)
+- [workfolio-manager-system](https://github.com/NFTthat/workfolio-manager-system)
+- [javascript](https://github.com/NFTthat/javascript)
+
+</details>
+
+<sub>Live GitHub data checked 2026-12-22 UTC. Repository and PR details are public only. Calendar values follow the public profile and can include GitHub’s anonymous contribution counts. Recent merges come from the latest updated public results.</sub>
+<!-- ACTIVITY:END -->
+
 ## Pick a project
 
 <p>
