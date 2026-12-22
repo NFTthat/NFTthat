@@ -2,6 +2,9 @@ name: Refresh public GitHub dashboard
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/public-profile.yml'
   schedule:
     - cron: '37 */3 * * *'
 
@@ -41,6 +44,15 @@ jobs:
             const j=await r.json();if(j.errors?.length||j.incomplete_results)throw Error('GitHub returned partial data');return j;
           }
           async function search(q,sort='updated',n=1){return req('/search/issues?q='+encodeURIComponent(q)+'&sort='+sort+'&order=desc&per_page='+n);}
+          async function publicCalendar(y){
+            const to=y===year?date(now):y+'-12-31';
+            const r=await fetch('https://github.com/users/'+U+'/contributions?from='+y+'-01-01&to='+to,{headers:{Accept:'text/html'},signal:AbortSignal.timeout(20000)});
+            if(!r.ok)throw Error('Public contribution calendar HTTP '+r.status);
+            const body=await r.text();
+            const days=[...body.matchAll(/<td\b[^>]*\bdata-date="(\d{4}-\d{2}-\d{2})"[^>]*\bid="([^"]+)"[^>]*>[\s\S]*?<tool-tip\b[^>]*\bfor="\2"[^>]*>\s*(No|[\d,]+)\s+contributions?\s+on\b/gi)].map(m=>({date:m[1],weekday:new Date(m[1]+'T00:00:00Z').getUTCDay(),contributionCount:m[3].toLowerCase()==='no'?0:Number(m[3].replaceAll(',',''))})).filter(d=>d.date.startsWith(y+'-')&&d.date<=to);
+            if(days.length<Math.max(1,Math.floor((Date.parse(to)-Date.parse(y+'-01-01'))/86400000)-8))throw Error('Public calendar returned incomplete markup');
+            return {year:y,total:sum(days.map(d=>d.contributionCount)),days,source:'profile'};
+          }
           async function collect(){
             if(!token)throw Error('Set GITHUB_TOKEN; never publish personal credentials.');
             const user=await req('/users/'+U);
@@ -52,7 +64,7 @@ jobs:
             const years=[];
             for(let y=new Date(user.created_at).getUTCFullYear();y<=year;y++){
               const c=(await req('/graphql',{query,variables:{u:U,...range(y)}})).data.user.contributionsCollection;
-              if(c.restrictedContributionsCount)throw Error('Refusing a contribution snapshot with restricted activity');
+              if(c.restrictedContributionsCount){years.push(await publicCalendar(y));continue;}
               years.push({year:y,total:c.contributionCalendar.totalContributions,commits:c.totalCommitContributions,issues:c.totalIssueContributions,prs:c.totalPullRequestContributions,reviews:c.totalPullRequestReviewContributions,days:c.contributionCalendar.weeks.flatMap(x=>x.contributionDays).filter(d=>d.date.startsWith(y+'-')&&d.date<=date(now))});
             }
             const f='author:'+U+' is:pr is:public';
@@ -104,7 +116,7 @@ jobs:
           const githubLink='https://github.com/'+U;
           const pictures=[['summary','Public repositories, contributions, stars and followers',githubLink],['pull-requests','Public pull requests and external contributions','https://github.com/search?q='+encodeURIComponent('author:'+U+' is:pr is:public')+'&amp;type=pullrequests'],['calendar','Contribution calendar and monthly activity',githubLink+'#year-list-container'],['history','Contribution totals by calendar year',githubLink+'#year-list-container'],['languages','Language use in public repositories',githubLink+'?tab=repositories'],['focus','Current focus, experience, learning and toolkit','https://nansel.online/#about']].map(([id,alt,href])=>'<a href="'+href+'"><picture><source media="(prefers-color-scheme: dark)" srcset="'+P+'/'+id+'-dark.svg"><img src="'+P+'/'+id+'-light.svg" width="100%" alt="'+alt+'"></picture></a>').join('\n\n');
           const merges=d.latest.map(p=>'- ['+String(p.title).replace(/[\[\]\\<>\r\n]/g,' ')+']('+p.url+') · '+p.repo+' · '+p.at.slice(0,10)).join('\n');
-          const body='## GitHub activity\n\n'+pictures+'\n\n<details>\n<summary><b>Recent public merges · starred repositories · recent pushes</b></summary>\n\n**Merged pull requests outside my account**\n\n'+(merges||'No public external merges were returned.')+'\n\n**Most-starred owned repositories**\n\n'+(links(starsList)||'No stars were reported for owned public repositories.')+'\n\n**Recently pushed public repositories**\n\n'+(links(shipped)||'No recent public repositories were returned.')+'\n\n</details>\n\n<sub>Live GitHub data checked '+date(now)+' UTC. Private repositories and contributions are excluded. Recent merges are drawn from the latest updated public results.</sub>';
+          const body='## GitHub activity\n\n'+pictures+'\n\n<details>\n<summary><b>Recent public merges · starred repositories · recent pushes</b></summary>\n\n**Merged pull requests outside my account**\n\n'+(merges||'No public external merges were returned.')+'\n\n**Most-starred owned repositories**\n\n'+(links(starsList)||'No stars were reported for owned public repositories.')+'\n\n**Recently pushed public repositories**\n\n'+(links(shipped)||'No recent public repositories were returned.')+'\n\n</details>\n\n<sub>Live GitHub data checked '+date(now)+' UTC. Repository and PR details are public only. Calendar values follow the public profile and can include GitHub’s anonymous contribution counts. Recent merges come from the latest updated public results.</sub>';
           const begin='<!-- ACTIVITY:START -->',end='<!-- ACTIVITY:END -->';
           const old=fs.readFileSync('README.md','utf8');
           const next=old.includes(begin)?old.slice(0,old.indexOf(begin))+begin+'\n'+body+'\n'+end+old.slice(old.indexOf(end)+end.length):old.replace('## Pick a project',begin+'\n'+body+'\n'+end+'\n\n## Pick a project');
