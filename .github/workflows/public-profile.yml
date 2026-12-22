@@ -1,0 +1,127 @@
+name: Refresh public GitHub dashboard
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 */3 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: public-profile-dashboard
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out the profile repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Collect public data and render branded cards
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          cat > "$RUNNER_TEMP/profile-dashboard.mjs" <<'DASHBOARD'
+          import fs from 'node:fs';
+          const U='NFTthat', P='visuals/activity';
+          const now=new Date(), year=now.getUTCFullYear(), date=d=>d.toISOString().slice(0,10);
+          const fixture=process.argv.includes('--fixture');
+          const token=process.env.GITHUB_TOKEN;
+          const range=(y)=>({from:y+'-01-01T00:00:00Z',to:y===year?now.toISOString():y+'-12-31T23:59:59Z'});
+          const sum=a=>a.reduce((x,y)=>x+y,0);
+          const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+          const clip=(v,n)=>[...String(v)].length>n?[...String(v)].slice(0,n-1).join('')+'…':String(v);
+          const nf=n=>Intl.NumberFormat('en').format(n);
+          const query='query($u:String!,$from:DateTime!,$to:DateTime!){user(login:$u){contributionsCollection(from:$from,to:$to){totalCommitContributions totalIssueContributions totalPullRequestContributions totalPullRequestReviewContributions restrictedContributionsCount contributionCalendar{totalContributions weeks{contributionDays{date weekday contributionCount}}}}}}';
+          async function req(path,body){
+            const r=await fetch('https://api.github.com'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(20000)});
+            if(!r.ok)throw Error('GitHub API HTTP '+r.status+' on '+path.split('?')[0]);
+            const j=await r.json();if(j.errors?.length||j.incomplete_results)throw Error('GitHub returned partial data');return j;
+          }
+          async function search(q,sort='updated',n=1){return req('/search/issues?q='+encodeURIComponent(q)+'&sort='+sort+'&order=desc&per_page='+n);}
+          async function collect(){
+            if(!token)throw Error('Set GITHUB_TOKEN; never publish personal credentials.');
+            const user=await req('/users/'+U);
+            const repos=[];
+            for(let page=1;;page++){
+              const a=await req('/users/'+U+'/repos?type=owner&sort=pushed&per_page=100&page='+page);
+              repos.push(...a.filter(x=>!x.private)); if(a.length<100)break;
+            }
+            const years=[];
+            for(let y=new Date(user.created_at).getUTCFullYear();y<=year;y++){
+              const c=(await req('/graphql',{query,variables:{u:U,...range(y)}})).data.user.contributionsCollection;
+              if(c.restrictedContributionsCount)throw Error('Refusing a contribution snapshot with restricted activity');
+              years.push({year:y,total:c.contributionCalendar.totalContributions,commits:c.totalCommitContributions,issues:c.totalIssueContributions,prs:c.totalPullRequestContributions,reviews:c.totalPullRequestReviewContributions,days:c.contributionCalendar.weeks.flatMap(x=>x.contributionDays).filter(d=>d.date.startsWith(y+'-')&&d.date<=date(now))});
+            }
+            const f='author:'+U+' is:pr is:public';
+            const [all,merged,external,extAll]=await Promise.all([search(f),search(f+' is:merged'),search(f+' is:merged -user:'+U,'updated',15),search(f+' -user:'+U)]);
+            const byLang={};
+            for(const r of repos.filter(r=>!r.fork&&r.name.toLowerCase()!==U.toLowerCase()).slice(0,16)){
+              for(const [k,v] of Object.entries(await req('/repos/'+r.full_name+'/languages')))byLang[k]=(byLang[k]??0)+v;
+            }
+            return {user,repos,years,all:all.total_count,merged:merged.total_count,external:external.total_count,extAll:extAll.total_count,
+            latest:external.items.map(it=>({title:it.title,url:it.html_url,repo:it.repository_url.split('/repos/')[1],at:it.pull_request?.merged_at??it.closed_at})).filter(it=>it.at).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,5),byLang};
+          }
+          const fake={user:{followers:2},repos:[{name:'sample<&',full_name:'NFTthat/sample',html_url:'https://github.com/NFTthat/sample',stargazers_count:3,pushed_at:date(now),fork:false},{name:'fork',stargazers_count:99,fork:true}],years:[{year,total:3,commits:2,issues:0,prs:1,reviews:0,days:[{date:date(now),contributionCount:3,weekday:now.getUTCDay()}]}],all:5,merged:3,external:2,extAll:4,latest:[],byLang:{TypeScript:100}};
+          const d=fixture?fake:await collect();
+          const own=d.repos.filter(r=>!r.fork);
+          const stars=sum(own.map(r=>r.stargazers_count));
+          const days=d.years.flatMap(y=>y.days).sort((a,b)=>a.date.localeCompare(b.date));
+          if(!d.years.length||!days.length||d.external>d.merged||d.merged>d.all||![stars,d.external,d.all,d.merged].every(Number.isSafeInteger))throw Error('Invalid snapshot; leaving prior cards alone');
+          const cutoff=Date.now()-364*86400000, recent=days.filter(x=>Date.parse(x.date)>=Date.parse(date(new Date(cutoff))));
+          let streak=0, best=0, run=0;
+          for(const k of recent){run=k.contributionCount?run+1:0;best=Math.max(best,run);}
+          for(let i=recent.length-1;i>=0;i--){if(recent[i].contributionCount)streak++;else if(recent[i].date!==date(now))break;}
+          const langs=Object.entries(d.byLang).sort((a,b)=>b[1]-a[1]).slice(0,6);
+          const totalLang=sum(Object.values(d.byLang));
+          const C={light:{bg:'#f2f0e8',ink:'#17251b',sub:'#41574a',line:'#b5c6b5',accent:'#32764b',zero:'#dce5d8',grid:['#c0ddaf','#89b881','#4d985e','#256140']},dark:{bg:'#121c16',ink:'#f6f2e6',sub:'#b5c6b7',line:'#395242',accent:'#c7ed81',zero:'#263d2e',grid:['#396247','#558653','#8db85d','#caed80']}};
+          const w=840, output=[];
+          const txt=(x,y,s,ink,size=17,weight=500)=>'<text x="'+x+'" y="'+y+'" fill="'+ink+'" font-size="'+size+'" font-weight="'+weight+'">'+esc(s)+'</text>';
+          const rect=(x,y,width,h,fill,rx=5)=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,width)+'" height="'+h+'" fill="'+fill+'" rx="'+rx+'"/>';
+          const svg=(title,description,c,h,inner)=>'<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-labelledby="t d"><title id="t">'+esc(title)+'</title><desc id="d">'+esc(description)+'</desc>'+rect(0,0,w,h,c.bg,21)+'<g font-family="system-ui,Segoe UI,sans-serif">'+txt(28,36,title.toUpperCase(),c.accent,17,730)+inner+'</g></svg>';
+          const save=(id,title,body,description,h)=>{for(const [mode,c] of Object.entries(C))output.push([id+'-'+mode+'.svg',svg(title,description,c,h,body(c))]);};
+          const summary=[['Contributions',sum(d.years.map(y=>y.total))],['Public repositories',d.repos.length],['Stars received',stars],['Followers',d.user.followers]];
+          save('summary','The GitHub record',c=>summary.map(([k,v],i)=>txt(28+i*203,91,nf(v),c.ink,35,750)+txt(28+i*203,119,k,c.sub,16)).join('')+txt(28,153,'Public GitHub data · stars received across owned, non-fork repositories',c.sub,14),summary.map(([k,v])=>k+': '+v).join(', '),176);
+          const op=[['PRs opened',d.all],['PRs merged',d.merged],['Outside my account',d.external],['Active days · 12m',recent.filter(x=>x.contributionCount).length]];
+          save('pull-requests','Pull requests & participation',c=>op.map(([k,v],i)=>txt(28+i*203,90,nf(v),c.ink,34,750)+txt(28+i*203,119,k,c.sub,16)).join('')+txt(28,153,d.extAll+' public PRs opened outside my account · '+streak+'-day current / '+best+'-day longest streak this year of activity',c.sub,14),op.map(([k,v])=>k+': '+v).join(', '),176);
+          save('calendar','Activity · trailing 12 months',c=>{
+            const first=new Date(recent[0].date+'T00:00:00Z');
+            const start=first.getTime()-first.getUTCDay()*86400000;
+            const max=Math.max(1,...recent.map(x=>x.contributionCount));
+            const squares=recent.map(k=>{const col=Math.floor((Date.parse(k.date)-start)/(7*86400000));const color=k.contributionCount?c.grid[Math.min(3,Math.floor((k.contributionCount-1)/max*4))]:c.zero;return rect(28+col*14,61+k.weekday*14,11,11,color,2);}).join('');
+            const months=Array.from({length:12},(_,i)=>{const m=new Date(Date.UTC(year,now.getUTCMonth()-11+i,1));const key=date(m).slice(0,7);return [m.toLocaleString('en',{month:'short',timeZone:'UTC'}),sum(recent.filter(k=>k.date.startsWith(key)).map(k=>k.contributionCount))];});
+            const peak=Math.max(1,...months.map(x=>x[1]));return squares+months.map(([m,n],i)=>rect(29+i*66,226-(n/peak)*46,39,(n/peak)*46,c.accent,3)+txt(30+i*66,248,m,c.sub,13)).join('')+txt(28,278,'Daily activity above · monthly totals below',c.sub,14);
+          },'GitHub contribution calendar and monthly activity',306);
+          const hist=d.years.slice(-7);
+          save('history','Contribution history',c=>hist.map(({year,total},i)=>txt(28,72+i*30,year,c.sub,16)+rect(93,57+i*30,598*total/Math.max(1,...hist.map(y=>y.total)),18,c.accent,3)+txt(739,72+i*30,nf(total),c.ink,16,700)).join(''),hist.map(y=>y.year+': '+y.total).join(', '),72+hist.length*30);
+          save('languages','Languages in public source',c=>(langs.length?langs.map(([k,b],i)=>txt(28,71+i*33,clip(k,23),c.ink,16,680)+rect(220,56+i*33,500*(b/totalLang),18,c.accent,4)+txt(752,71+i*33,Math.round(b/totalLang*100)+'%',c.sub,15)).join(''):txt(28,75,'No language data was reported for the selected repositories.',c.sub,16))+txt(28,82+Math.max(1,langs.length)*33,'Bytes reported by GitHub from up to 16 recently pushed public, non-fork repositories',c.sub,14),langs.map(([k,b])=>k+' '+Math.round(b/totalLang*100)+'%').join(', '),111+Math.max(1,langs.length)*33);
+          const starsList=own.filter(r=>r.stargazers_count>0).sort((a,b)=>b.stargazers_count-a.stargazers_count).slice(0,5);
+          const shipped=own.filter(r=>r.name.toLowerCase()!==U.toLowerCase()).slice(0,4);
+          const links=arr=>arr.map(r=>'- ['+String(r.name).replace(/[^\w.-]/g,' ')+']('+r.html_url+')'+(r.stargazers_count?' · ★ '+r.stargazers_count:'')).join('\n');
+          save('focus','What I build now',c=>txt(28,76,'Frontend engineering · product design · developer communities',c.ink,22,730)+txt(28,113,'Tech & Sun: website engineering and communications',c.sub,17)+txt(28,143,'Green Goods: initial brand, product rollout and onboarding',c.sub,17)+txt(28,173,'Learning: Harvard CS50x, in progress',c.sub,17)+txt(28,206,'React · Next.js · TypeScript · Tailwind CSS · Git · Figma',c.accent,15,700),'Current focus, experience, learning and toolkit',230);
+          const githubLink='https://github.com/'+U;
+          const pictures=[['summary','Public repositories, contributions, stars and followers',githubLink],['pull-requests','Public pull requests and external contributions','https://github.com/search?q='+encodeURIComponent('author:'+U+' is:pr is:public')+'&amp;type=pullrequests'],['calendar','Contribution calendar and monthly activity',githubLink+'#year-list-container'],['history','Contribution totals by calendar year',githubLink+'#year-list-container'],['languages','Language use in public repositories',githubLink+'?tab=repositories'],['focus','Current focus, experience, learning and toolkit','https://nansel.online/#about']].map(([id,alt,href])=>'<a href="'+href+'"><picture><source media="(prefers-color-scheme: dark)" srcset="'+P+'/'+id+'-dark.svg"><img src="'+P+'/'+id+'-light.svg" width="100%" alt="'+alt+'"></picture></a>').join('\n\n');
+          const merges=d.latest.map(p=>'- ['+String(p.title).replace(/[\[\]\\<>\r\n]/g,' ')+']('+p.url+') · '+p.repo+' · '+p.at.slice(0,10)).join('\n');
+          const body='## GitHub activity\n\n'+pictures+'\n\n<details>\n<summary><b>Recent public merges · starred repositories · recent pushes</b></summary>\n\n**Merged pull requests outside my account**\n\n'+(merges||'No public external merges were returned.')+'\n\n**Most-starred owned repositories**\n\n'+(links(starsList)||'No stars were reported for owned public repositories.')+'\n\n**Recently pushed public repositories**\n\n'+(links(shipped)||'No recent public repositories were returned.')+'\n\n</details>\n\n<sub>Live GitHub data checked '+date(now)+' UTC. Private repositories and contributions are excluded. Recent merges are drawn from the latest updated public results.</sub>';
+          const begin='<!-- ACTIVITY:START -->',end='<!-- ACTIVITY:END -->';
+          const old=fs.readFileSync('README.md','utf8');
+          const next=old.includes(begin)?old.slice(0,old.indexOf(begin))+begin+'\n'+body+'\n'+end+old.slice(old.indexOf(end)+end.length):old.replace('## Pick a project',begin+'\n'+body+'\n'+end+'\n\n## Pick a project');
+          if(next===old&&!old.includes(begin))throw Error('README insertion point changed');
+          for(const [name,xml] of output){if(!xml.endsWith('</svg>')||/NaN|undefined/.test(xml))throw Error('Invalid SVG '+name);}
+          if(fixture&&(!output[0][1].includes('Stars received')||stars!==3||!next.includes(begin)))throw Error('Fixture regression');
+          fs.mkdirSync(P,{recursive:true});
+          for(const [name,xml] of output)fs.writeFileSync(P+'/'+name,xml+'\n');
+          fs.writeFileSync('README.md',next);
+          console.log('Generated '+output.length+' local SVG files.');
+          DASHBOARD
+          node "$RUNNER_TEMP/profile-dashboard.mjs"
+      - name: Publish refreshed cards when data changed
+        run: |
+          git add README.md visuals/activity
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh public GitHub dashboard'
+          git push
