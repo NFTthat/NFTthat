@@ -3,35 +3,210 @@
   "name": "Nansel Rimsah",
   "headline": "Product-minded software builder",
   "location": "Abuja, Nigeria",
-  "intro": ["I build solutions to overlooked problems.", "Frontend engineering, product design and communities."],
+  "intro": [
+    "I build solutions to overlooked problems.",
+    "Frontend engineering, product design and communities."
+  ],
   "availability": "Open to remote roles and contracts",
   "site": "https://nansel.online/",
   "cv": "https://nansel.online/assets/documents/Nansel-Rimsah-CV.pdf",
   "email": "mailto:nftthatt@gmail.com",
   "linkedin": "https://www.linkedin.com/in/nansel/",
   "now": [
-    ["Building", "Tech & Sun — solar-powered hubs and website"],
-    ["Contributing", "Green Goods — product, brand and community"],
-    ["Learning", "CS50x — computer science foundations"]
+    [
+      "Building",
+      "Tech & Sun — solar-powered hubs and website"
+    ],
+    [
+      "Contributing",
+      "Green Goods — product, brand and community"
+    ],
+    [
+      "Learning",
+      "CS50x — computer science foundations"
+    ]
   ],
   "work": [
-    {"id":"tech-sun","name":"Tech & Sun","role":"Founding contributor","lines":["Built the website from scratch.","Solar-powered hubs and community."],"url":"https://nansel.online/project-tech-and-sun.html","status":"Active"},
-    {"id":"green-goods","name":"Green Goods","role":"Core team","lines":["Initial brand identity and rollout;","marketing and community onboarding."],"url":"https://nansel.online/#green-goods","status":"Active"},
-    {"id":"dev-guild","name":"Greenpill Dev Guild","role":"Brand & media","lines":["Brand identity, public-goods media","and community storytelling."],"url":"https://nansel.online/#dev-guild","status":"Contribution"},
-    {"id":"oakchain","name":"OakChain","role":"Co-founder","lines":["Website and educational platform.","Making learning more accessible."],"url":"https://nansel.online/#oakchain","status":"Built"},
-    {"id":"workfolios","name":"Workfolios","role":"Founder / builder","lines":["Project and portfolio system.","Public prototype."],"url":"https://workfolios.vercel.app/","status":"Prototype"},
-    {"id":"portfolio","name":"Nansel.online","role":"Personal portfolio","lines":["Interactive website with selected work,","technical case studies and résumé."],"url":"https://nansel.online/","status":"Live"}
+    {
+      "id": "tech-sun",
+      "name": "Tech & Sun",
+      "role": "Founding contributor",
+      "lines": [
+        "Built the website from scratch.",
+        "Solar-powered hubs and community."
+      ],
+      "url": "https://nansel.online/project-tech-and-sun.html",
+      "status": "Active"
+    },
+    {
+      "id": "green-goods",
+      "name": "Green Goods",
+      "role": "Core team",
+      "lines": [
+        "Initial brand identity and rollout;",
+        "marketing and community onboarding."
+      ],
+      "url": "https://nansel.online/#green-goods",
+      "status": "Active"
+    },
+    {
+      "id": "dev-guild",
+      "name": "Greenpill Dev Guild",
+      "role": "Brand & media",
+      "lines": [
+        "Brand identity, public-goods media",
+        "and community storytelling."
+      ],
+      "url": "https://nansel.online/#dev-guild",
+      "status": "Contribution"
+    },
+    {
+      "id": "oakchain",
+      "name": "OakChain",
+      "role": "Co-founder",
+      "lines": [
+        "Website and educational platform.",
+        "Making learning more accessible."
+      ],
+      "url": "https://nansel.online/#oakchain",
+      "status": "Built"
+    },
+    {
+      "id": "workfolios",
+      "name": "Workfolios",
+      "role": "Founder / builder",
+      "lines": [
+        "Project and portfolio system.",
+        "Public prototype."
+      ],
+      "url": "https://workfolios.vercel.app/",
+      "status": "Prototype"
+    },
+    {
+      "id": "portfolio",
+      "name": "Nansel.online",
+      "role": "Personal portfolio",
+      "lines": [
+        "Interactive website with selected work,",
+        "technical case studies and résumé."
+      ],
+      "url": "https://nansel.online/",
+      "status": "Live"
+    }
   ],
   "stack": [
-    ["Engineering","React · Next.js · TypeScript · Tailwind CSS"],
-    ["Product & design","Figma · Design systems · UI/UX"],
-    ["Delivery","Git · GitHub Actions · Integrations"]
+    [
+      "Engineering",
+      "React · Next.js · TypeScript · Tailwind CSS"
+    ],
+    [
+      "Product & design",
+      "Figma · Design systems · UI/UX"
+    ],
+    [
+      "Delivery",
+      "Git · GitHub Actions · Integrations"
+    ]
   ],
   "writing": {
-    "title":"Diverse Perspectives",
-    "description":"What I'm building and what I'm learning from growing food.",
-    "url":"https://nansel.substack.com/",
-    "articles":[["The Near Perspective","https://nansel.substack.com/p/near-horizon"],["Regen Ink","https://nansel.substack.com/p/gwr-regen-ink"]]
+    "title": "Diverse Perspectives",
+    "description": "What I'm building and what I'm learning from growing food.",
+    "url": "https://nansel.substack.com/",
+    "articles": [
+      [
+        "The Near Perspective",
+        "https://nansel.substack.com/p/near-horizon"
+      ],
+      [
+        "Regen Ink",
+        "https://nansel.substack.com/p/gwr-regen-ink"
+      ]
+    ]
   },
-  "contacts":[["Portfolio","nansel.online","https://nansel.online/"],["Résumé","Download PDF","https://nansel.online/assets/documents/Nansel-Rimsah-CV.pdf"],["LinkedIn","/in/nansel","https://www.linkedin.com/in/nansel/"],["Email","Get in touch","mailto:nftthatt@gmail.com"],["X","@NanselRim","https://x.com/NanselRim"],["Substack","Diverse Perspectives","https://nansel.substack.com/"]]
+  "contacts": [
+    [
+      "Portfolio",
+      "nansel.online",
+      "https://nansel.online/"
+    ],
+    [
+      "Résumé",
+      "Download PDF",
+      "https://nansel.online/assets/documents/Nansel-Rimsah-CV.pdf"
+    ],
+    [
+      "LinkedIn",
+      "/in/nansel",
+      "https://www.linkedin.com/in/nansel/"
+    ],
+    [
+      "Email",
+      "Get in touch",
+      "mailto:nftthatt@gmail.com"
+    ],
+    [
+      "X",
+      "@NanselRim",
+      "https://x.com/NanselRim"
+    ],
+    [
+      "Substack",
+      "Diverse Perspectives",
+      "https://nansel.substack.com/"
+    ]
+  ],
+  "career": [
+    {
+      "organization": "Greenpill Dev Guild",
+      "role": "Community Lead & Marketing Strategist",
+      "period": "2023 – Present",
+      "detail": "Brand identity, developer education, community programs and media."
+    },
+    {
+      "organization": "Oakchain",
+      "role": "Co-founder · Community & Growth Lead",
+      "period": "2022 – Present",
+      "detail": "Built the website; education, outreach and workshops."
+    },
+    {
+      "organization": "NFTY Labs / Afen Blockchain",
+      "role": "Marketing & Community",
+      "period": "2020 – 2022",
+      "detail": "Campaigns, audience engagement and community activations."
+    },
+    {
+      "organization": "Tech & Sun",
+      "role": "Website Developer & Community Contributor",
+      "period": "Selected product work",
+      "detail": "Built the full website from scratch and contributed responsive UI."
+    },
+    {
+      "organization": "Green Goods",
+      "role": "Core Team",
+      "period": "Selected product work",
+      "detail": "Initial brand identity, product marketing, pilots and workshops."
+    }
+  ],
+  "education": [
+    {
+      "institution": "Federal Polytechnic Bauchi",
+      "field": "Architecture coursework",
+      "period": "Around 2014 · about one year"
+    },
+    {
+      "institution": "National Open University of Nigeria",
+      "field": "Computer Engineering coursework",
+      "period": "2020 – 2021"
+    }
+  ],
+  "learning": [
+    {
+      "name": "CS50x",
+      "issuer": "Harvard University",
+      "status": "In progress",
+      "url": "https://cs50.harvard.edu/x/"
+    }
+  ],
+  "certifications": [],
+  "careerSource": "https://nansel.online/assets/documents/Nansel-Rimsah-CV.pdf"
 }

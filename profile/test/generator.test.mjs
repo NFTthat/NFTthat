@@ -53,3 +53,24 @@ test('contribution types, weekday distribution and public merge breakdown stay a
  const cfg=JSON.parse(fs.readFileSync(new URL('../data/profile.json',import.meta.url)));const tpl=fs.readFileSync(new URL('../templates/README.md',import.meta.url),'utf8');
  const files=generate(cfg,raw,tpl);assert.match(files.get('profile/dist/activity-light.svg'),/Commits/);assert.match(files.get('profile/dist/upstream-dark.svg'),/example\/repo/);assert.match(files.get('profile/dist/calendar-light.svg'),/2 external PR merges/);assert.match(files.get('README.md'),/width="414"/);
 });
+
+test('snake, verified career and learning cards publish with accessible labels and current paths',()=>{
+ const files=generate(cfg,fixture(),template),readme=files.get('README.md');
+ for(const theme of ['dark','light']){
+  const snake=files.get('profile/dist/snake-'+theme+'.svg');
+  assert.match(snake,/@keyframes snakeRun/);
+  assert.match(snake,/\.snake-food/);
+  assert.match(snake,/\.snake-segment/);
+  assert.match(snake,/prefers-reduced-motion:reduce/);
+  assert.equal((snake.match(/<title>\d{4}-\d{2}-\d{2}:/g)||[]).length,365);
+  for(const name of ['experience','education','certifications'])assert.ok(files.has('profile/dist/'+name+'-'+theme+'.svg'));
+  assert.match(files.get('profile/dist/education-'+theme+'.svg'),/Coursework; no degree claimed/);
+  assert.match(files.get('profile/dist/certifications-'+theme+'.svg'),/CS50x/);
+  assert.match(files.get('profile/dist/certifications-'+theme+'.svg'),/IN PROGRESS/);
+ }
+ assert.match(readme,/komarev\.com\/ghpvc\/\?username=NFTthat/);
+ assert.match(readme,/not unique visitors/);
+ assert.match(readme,/snake-light-[a-f0-9]{12}\.svg/);
+ assert.match(readme,/Community Lead &amp; Marketing Strategist/);
+ assert.match(readme,/no completed credentials verified for display/);
+});

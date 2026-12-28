@@ -12,7 +12,9 @@ export function renderReadme(template,cfg,s,cards){
  const group=ids=>Array.from({length:Math.ceil(ids.length/2)},(_,i)=>row(ids.slice(i*2,i*2+2))).join('\n\n');
  const list=(items,render,fallback)=>items.length?items.map(render).join('\n'):fallback;
  const values={
-  identity:one('identity'),now:one('now'),projects:group(cfg.work.map(p=>'work-'+p.id)),
+  identity:one('identity'),
+  views:`<a href="https://github.com/${escape(cfg.username)}"><img src="https://komarev.com/ghpvc/?username=${encodeURIComponent(cfg.username)}&amp;label=PROFILE%20VIEWS%20%28TRACKED%29&amp;color=2449b5&amp;style=flat-square" alt="Profile views tracked by Komarev" /></a>`,
+  snake:one('snake'),experience:one('experience'),education:row(['education','certifications']),now:one('now'),projects:group(cfg.work.map(p=>'work-'+p.id)),
   overview:row(['activity','streak']),calendar:one('calendar'),monthly:one('monthly'),breakdown:row(['history','languages']),upstream:row(['upstream','merges']),
   pulls:one('pulls'),merges:one('merges'),stars:one('stars'),
   mergeList:list(s.latest,p=>'- ['+md(p.title)+']('+p.url+') · '+md(p.repo)+' · '+p.at.slice(0,10),'No recent external merges reported.'),

@@ -1,3 +1,4 @@
+import {careerCards,snakeCard} from './extras.mjs';
 import {contribution,activity as streakCard,language,upstream,current} from './detail.mjs';
 import {fmt,rect,line,txt,tag,reveal,arrow,fit,escape} from './svg.mjs';
 const FULL=840,HALF=414;
@@ -105,7 +106,7 @@ export function buildCards(c,s){
  const from=s.weeks[0].date,to=s.today;
  const activity=github+'?tab=overview&from='+from+'&to='+to;
  const pr=(q='')=>'https://github.com/search?q='+encodeURIComponent('author:'+c.username+' is:pr is:public '+q)+'&type=pullrequests';
- return [hero(c),current(c,s,c.site),...c.work.map(project),
+ return [hero(c),current(c,s,c.site),...careerCards(c),snakeCard(s,activity),...c.work.map(project),
   contribution(s,activity),streakCard(s,activity),
   calendar(s,activity),monthly(s,activity),history(s,github+'?tab=overview'),language(s,repos),upstream(s,pr('is:merged -user:'+c.username)),
   pulls(s,pr()),merges(s,c,pr('is:merged -user:'+c.username)),

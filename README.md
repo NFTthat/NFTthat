@@ -4,6 +4,10 @@
 
 <a href="https://nansel.online/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/identity-dark-ee30217d3f78.svg"><img src="profile/dist/identity-light-f6828c967660.svg" width="840" alt="Nansel Rimsah — Product-minded software builder in Abuja, Nigeria; Open to remote roles and contracts"></picture></a>
 
+<a href="https://github.com/NFTthat"><img src="https://komarev.com/ghpvc/?username=NFTthat&amp;label=PROFILE%20VIEWS%20%28TRACKED%29&amp;color=2449b5&amp;style=flat-square" alt="Profile views tracked by Komarev" /></a>
+
+<sub>Profile views are third-party badge hits, not unique visitors or lifetime GitHub analytics.</sub>
+
 [Portfolio](https://nansel.online/) · [Résumé](https://nansel.online/assets/documents/Nansel-Rimsah-CV.pdf) · [LinkedIn](https://www.linkedin.com/in/nansel/) · [Email](mailto:nftthatt@gmail.com)
 
 </div>
@@ -12,13 +16,15 @@
 
 <div align="center">
 
-<a href="https://github.com/NFTthat?tab=overview&amp;from=2025-12-29&amp;to=2026-12-28"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/activity-dark-2ad046187c2c.svg"><img src="profile/dist/activity-light-ff9729e64604.svg" width="414" alt="290 all-time profile contributions; 187 in 365 days; Commits: 106; Pull requests: 18; Code reviews: 0; Issues: 7; Stars earned: 0; Followers: 18"></picture></a> <a href="https://github.com/NFTthat?tab=overview&amp;from=2025-12-29&amp;to=2026-12-28"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/streak-dark-d291f0d418c2.svg"><img src="profile/dist/streak-light-47a8724a630d.svg" width="414" alt="1-day streak, 75 active days out of 365, longest 8 all-time, 8 in 365 days; busiest Tue; Sun 15, Mon 30, Tue 50, Wed 23, Thu 17, Fri 33, Sat 19"></picture></a>
+<a href="https://github.com/NFTthat?tab=overview&amp;from=2025-12-29&amp;to=2026-12-28"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/activity-dark-eaeefb948ad6.svg"><img src="profile/dist/activity-light-8b1562abe152.svg" width="414" alt="291 all-time profile contributions; 188 in 365 days; Commits: 107; Pull requests: 18; Code reviews: 0; Issues: 7; Stars earned: 0; Followers: 18"></picture></a> <a href="https://github.com/NFTthat?tab=overview&amp;from=2025-12-29&amp;to=2026-12-28"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/streak-dark-21b9eae10794.svg"><img src="profile/dist/streak-light-60f7a0f23412.svg" width="414" alt="1-day streak, 75 active days out of 365, longest 8 all-time, 8 in 365 days; busiest Tue; Sun 15, Mon 31, Tue 50, Wed 23, Thu 17, Fri 33, Sat 19"></picture></a>
 
-<a href="https://github.com/NFTthat?tab=overview"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/history-dark-408e523c1009.svg"><img src="profile/dist/history-light-9d1a48ffca97.svg" width="414" alt="Contribution totals by year: 2023 4; 2024 54; 2025 49; 2026 183"></picture></a> <a href="https://github.com/NFTthat?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/languages-dark-6e57cd6d41f5.svg"><img src="profile/dist/languages-light-af90902e5c44.svg" width="414" alt="Source language bytes: TypeScript 68.0%; HTML 14.7%; Python 9.6%; CSS 4.7%; JavaScript 1.8%; Shell 0.5%; Other 0.5% across 7 repositories"></picture></a>
+<a href="https://github.com/NFTthat?tab=overview"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/history-dark-3419c918bb29.svg"><img src="profile/dist/history-light-db093655effc.svg" width="414" alt="Contribution totals by year: 2023 4; 2024 54; 2025 49; 2026 184"></picture></a> <a href="https://github.com/NFTthat?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/languages-dark-6e57cd6d41f5.svg"><img src="profile/dist/languages-light-af90902e5c44.svg" width="414" alt="Source language bytes: TypeScript 68.0%; HTML 14.7%; Python 9.6%; CSS 4.7%; JavaScript 1.8%; Shell 0.5%; Other 0.5% across 7 repositories"></picture></a>
 
-<a href="https://github.com/NFTthat?tab=overview&amp;from=2025-12-29&amp;to=2026-12-28"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/calendar-dark-25def4ee5671.svg"><img src="profile/dist/calendar-light-3d812f9b390e.svg" width="840" alt="187 profile contributions in trailing 365 days; 75 active days; 17 external PR merges"></picture></a>
+<a href="https://github.com/NFTthat?tab=overview&amp;from=2025-12-29&amp;to=2026-12-28"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/calendar-dark-814d484b970c.svg"><img src="profile/dist/calendar-light-4cb9c85d0b6e.svg" width="840" alt="188 profile contributions in trailing 365 days; 75 active days; 17 external PR merges"></picture></a>
 
-<a href="https://github.com/NFTthat?tab=overview&amp;from=2025-12-29&amp;to=2026-12-28"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/monthly-dark-55d1b785f314.svg"><img src="profile/dist/monthly-light-bc2da9581c40.svg" width="840" alt="Monthly contributions: 2026-01 7; 2026-02 7; 2026-03 9; 2026-04 0; 2026-05 11; 2026-06 0; 2026-07 6; 2026-08 9; 2026-09 19; 2026-10 40; 2026-11 34; 2026-12 41"></picture></a>
+<a href="https://github.com/NFTthat?tab=overview&amp;from=2025-12-29&amp;to=2026-12-28"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/snake-dark-93513c1e540e.svg"><img src="profile/dist/snake-light-3e7aa75ff665.svg" width="840" alt="Contribution snake: animated journey across 365 days of 188 profile-visible contributions; 75 active days. Static calendar with reduced motion."></picture></a>
+
+<a href="https://github.com/NFTthat?tab=overview&amp;from=2025-12-29&amp;to=2026-12-28"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/monthly-dark-0ccd68e38301.svg"><img src="profile/dist/monthly-light-0a3169aad7db.svg" width="840" alt="Monthly contributions: 2026-01 7; 2026-02 7; 2026-03 9; 2026-04 0; 2026-05 11; 2026-06 0; 2026-07 6; 2026-08 9; 2026-09 19; 2026-10 40; 2026-11 34; 2026-12 42"></picture></a>
 
 <a href="https://github.com/search?q=author%3ANFTthat%20is%3Apr%20is%3Apublic%20&amp;type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/pulls-dark-e4809e0ef986.svg"><img src="profile/dist/pulls-light-c5500dc6722b.svg" width="840" alt="18 public PRs opened; 17 merged; 17 merged in other accounts"></picture></a>
 
@@ -46,6 +52,18 @@ No stars reported for owned public repositories.
 <div align="center">
 
 <a href="https://nansel.online/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/now-dark-a6da817947d4.svg"><img src="profile/dist/now-light-f3311916592d.svg" width="414" alt="Building: Tech &amp; Sun — solar-powered hubs and website; Contributing: Green Goods — product, brand and community; Learning: CS50x — computer science foundations; Independent builds: TournaPay · Portal One · Ervyn (prototypes); Availability: Open to remote roles and contracts; Latest upstream merge · 2026-12-17: chaoss/CollectOSS #628 — docs: set the documentation project name to CollectOSS; Latest owned-repo commit · 2026-05-23: NFTthat/portfolio"></picture></a>
+
+</div>
+
+## Experience & learning
+
+<div align="center">
+
+<a href="https://nansel.online/assets/documents/Nansel-Rimsah-CV.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/experience-dark-6deb7a83c2c5.svg"><img src="profile/dist/experience-light-a32c5e64fd11.svg" width="414" alt="Greenpill Dev Guild · Community Lead &amp; Marketing Strategist · 2023 – Present · Brand identity, developer education, community programs and media.; Oakchain · Co-founder · Community &amp; Growth Lead · 2022 – Present · Built the website; education, outreach and workshops.; NFTY Labs / Afen Blockchain · Marketing &amp; Community · 2020 – 2022 · Campaigns, audience engagement and community activations.; Tech &amp; Sun · Website Developer &amp; Community Contributor · Selected product work · Built the full website from scratch and contributed responsive UI.; Green Goods · Core Team · Selected product work · Initial brand identity, product marketing, pilots and workshops."></picture></a>
+
+<a href="https://nansel.online/assets/documents/Nansel-Rimsah-CV.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/education-dark-0361e1aa8433.svg"><img src="profile/dist/education-light-9390907556ef.svg" width="414" alt="Federal Polytechnic Bauchi · Architecture coursework · Around 2014 · about one year; National Open University of Nigeria · Computer Engineering coursework · 2020 – 2021; coursework only, not degrees claimed"></picture></a> <a href="https://cs50.harvard.edu/x/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/certifications-dark-bef9251b548d.svg"><img src="profile/dist/certifications-light-edacf63801ae.svg" width="414" alt="CS50x — Harvard University · In progress; no completed credentials verified for display"></picture></a>
+
+[View full résumé](https://nansel.online/assets/documents/Nansel-Rimsah-CV.pdf) · [LinkedIn](https://www.linkedin.com/in/nansel/)
 
 </div>
 
@@ -91,6 +109,6 @@ No stars reported for owned public repositories.
 
 <a href="https://x.com/NanselRim"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/contact-4-dark-eba587223247.svg"><img src="profile/dist/contact-4-light-760dfa1709ed.svg" width="414" alt="X — @NanselRim"></picture></a> <a href="https://nansel.substack.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/contact-5-dark-1f346056e2ad.svg"><img src="profile/dist/contact-5-light-1d85483e3d08.svg" width="414" alt="Substack — Diverse Perspectives"></picture></a>
 
-<sub>Automatically refreshed every 3 hours · snapshot: 2026-12-28 13:40 UTC. Calendar totals reflect profile-visible contributions; activity types are API-visible and may not sum to the calendar. PRs and stars are all-time public figures; languages use GitHub Linguist bytes from owned, non-fork, non-archived public repositories (excluding the profile repo). Current month may be incomplete.</sub>
+<sub>Automatically refreshed every 3 hours · snapshot: 2026-12-28 14:04 UTC. Calendar totals reflect profile-visible contributions; activity types are API-visible and may not sum to the calendar. PRs and stars are all-time public figures; languages use GitHub Linguist bytes from owned, non-fork, non-archived public repositories (excluding the profile repo). Current month may be incomplete.</sub>
 
 </div>

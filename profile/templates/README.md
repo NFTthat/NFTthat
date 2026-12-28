@@ -4,6 +4,10 @@
 
 {{identity}}
 
+{{views}}
+
+<sub>Profile views are third-party badge hits, not unique visitors or lifetime GitHub analytics.</sub>
+
 [Portfolio]({{site}}) · [Résumé]({{cv}}) · [LinkedIn]({{linkedin}}) · [Email]({{email}})
 
 </div>
@@ -17,6 +21,8 @@
 {{breakdown}}
 
 {{calendar}}
+
+{{snake}}
 
 {{monthly}}
 
@@ -42,6 +48,18 @@
 <div align="center">
 
 {{now}}
+
+</div>
+
+## Experience & learning
+
+<div align="center">
+
+{{experience}}
+
+{{education}}
+
+[View full résumé]({{cv}}) · [LinkedIn]({{linkedin}})
 
 </div>
 
