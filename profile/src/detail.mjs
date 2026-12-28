@@ -38,19 +38,21 @@ export function language(s,url){
  });
 }
 export function upstream(s,url){
- const rate=s.extAll?Math.round(s.external/s.extAll*100):0;
- return make('upstream',s.external+' external merges; '+s.extAll+' opened; '+rate+'% merge rate; '+s.topRepos.map(([r,n])=>r+' '+n.merged+'/'+n.opened).join('; '),url,394,t=>{
- return heading('OPEN SOURCE / UPSTREAM',t)+reveal(txt(21,105,fmt(s.external),t.fg,72,800),.02)+txt(24,135,'Merged outside my repositories',t.fg,19,700)+sub(24,161,fmt(s.extAll)+' opened · '+rate+'% merged'+(s.mergeCoverage?' · '+s.topRepos.length+' repos':''),t)+
+ const rate=s.extAll?Math.round(s.external/s.extAll*100):0,h=Math.max(394,54+Math.max(1,s.latest.length)*88);
+ return make('upstream',s.external+' external merges; '+s.extAll+' opened; '+rate+'% merge rate; '+s.topRepos.map(([r,n])=>r+' '+n.merged+'/'+n.opened).join('; '),url,h,t=>{
+ return heading('OPEN SOURCE / UPSTREAM',t)+reveal(txt(21,105,fmt(s.external),t.fg,72,800),.02)+txt(24,135,'Merged outside my repositories',t.fg,19,700)+sub(24,161,fmt(s.extAll)+' opened · '+rate+'% merged'+(s.mergeCoverage?' · '+s.topRepos.filter(([,n])=>n.merged>0).length+' merged repos':''),t)+
  rect(23,176,368,11,t.soft,5)+rect(23,176,368*rate/100,11,t.accent,5,'class="fill"')+tag(24,216,'REPOSITORY BREAKDOWN',t,13)+
  (s.topRepos.length?s.topRepos.slice(0,5).map(([r,n],i)=>{let y=247+i*29;return txt(24,y,fit(r,281,16),t.fg,16,650)+txt(391,y,n.merged+'/'+Math.max(n.opened,n.merged),t.accent,16,700,'text-anchor="end"');}).join(''):sub(24,252,'Repository detail pending live refresh',t))+
- sub(24,381,s.mergeCoverage?'Merged / opened · complete public search':'Breakdown may be incomplete',t);
+ sub(24,h-15,s.mergeCoverage?'Merged / opened · complete public search':'Breakdown may be incomplete',t);
  });
 }
 export function current(c,s,url){
  const rows=[...c.now,['Independent builds','TournaPay · Portal One · Ervyn (prototypes)'],['Availability',c.availability]];
- if(s.latestPush)rows.push(['Latest authored commit',s.latestPush.repo+' · '+s.latestPush.message]);
- const h=65+rows.length*63+(s.latestPush?24:0);
- return make('now',rows.map(r=>r.join(': ')).join('; ')+(s.latestPush?' · '+s.latestPush.at:''),url,h,t=>heading('CURRENTLY / IN PROGRESS',t)+rows.map(([k,v],i)=>{
- const y=65+i*63;return reveal(rect(23,y-13,3,44,i===rows.length-1?t.accent:t.line,2)+tag(34,y,k.toUpperCase(),t,13)+txt(34,y+25,fit(v,350,18),t.fg,18,700)+(i<rows.length-1?line(23,y+40,391,y+40,t.line):''),.06*i);
- }).join('')+(s.latestPush?sub(34,h-15,s.latestPush.at.slice(0,10)+' · sampled owned public repos',t):''));
+ if(s.latest?.length){const p=s.latest[0];rows.push(['Latest upstream merge · '+p.at.slice(0,10),p.repo+' #'+(p.number??p.url.split('/').pop())+' — '+p.title]);}
+ if(s.latestPush)rows.push(['Latest owned-repo commit · '+s.latestPush.at.slice(0,10),s.latestPush.repo+(s.latestPush.message.trim().length>2?' · '+s.latestPush.message:'')]);
+ const wrap=(v)=>{let a=fit(v,350,18);if(a===v)return [a];const cut=a.replace(/…$/,'').lastIndexOf(' ');if(cut<10)return [a];return [v.slice(0,cut),fit(v.slice(cut+1),350,18)];};
+ const resolved=rows.map(([k,v])=>({k,v,lines:wrap(v)}));let y=65;const positions=resolved.map(row=>{const at=y;y+=row.lines.length===2?85:63;return {...row,y:at};});const h=y+11;
+ return make('now',rows.map(r=>r.join(': ')).join('; '),url,h,t=>heading('CURRENTLY / IN PROGRESS',t)+positions.map(({k,lines,y},i)=>{
+ const two=lines.length===2;return reveal(rect(23,y-13,3,two?66:44,i>=positions.length-2?t.accent:t.line,2)+tag(34,y,fit(k.toUpperCase(),350,13),t,13)+lines.map((l,j)=>txt(34,y+25+j*22,l,t.fg,18,700)).join('')+(i<positions.length-1?line(23,y+(two?62:40),391,y+(two?62:40),t.line):''),.06*i);
+ }).join(''));
 }

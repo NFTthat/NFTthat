@@ -61,7 +61,7 @@ export function derive(raw){
   if(rest>.05&&languages.length)languages.push({name:'Other',pct:rest});
   const weekday=Array(7).fill(0);for(const d of recent)weekday[new Date(d.date+'T00:00:00Z').getUTCDay()]+=d.contributionCount;
   const types=raw.years.every(y=>y.types)?Object.fromEntries(['commits','prs','reviews','issues'].map(k=>[k,sum(raw.years.map(y=>y.types[k]))])):null;
-  const topRepos=Object.entries(raw.byRepo??{}).filter(([,n])=>n.merged>0).sort((a,b)=>b[1].merged-a[1].merged);
+  const topRepos=Object.entries(raw.byRepo??{}).filter(([,n])=>n.opened>0||n.merged>0).sort((a,b)=>b[1].merged-a[1].merged);
   const recentMerges=sum(Object.entries(raw.byDay??{}).filter(([d])=>d>=weeks[0].date&&d<=today).map(([,n])=>n));
   const streak365=streaks(recent,today),peakDay=weekday.indexOf(Math.max(...weekday));
   return {types,weekday,peakDay,streak365,topRepos,recentMerges,byDay:raw.byDay??{},mergeCoverage:raw.mergeCoverage??false,latestPush:raw.latestPush??null,followers:raw.user.followers??null,languageRepoCount:raw.languageRepoCount??null,refreshedAt:raw.refreshedAt??today,today,year:Number(today.slice(0,4)),total:sum(raw.years.map(y=>y.total)),last365:sum(recent.map(d=>d.contributionCount)),active:recent.filter(d=>d.contributionCount>0).length,observed:recent.length,yearTotal:raw.years.find(y=>String(y.year)===today.slice(0,4))?.total??0,...streaks(days,today),weeks,monthly,history:raw.years.map(y=>({year:y.year,total:y.total})).slice(-5),stars:sum(own.map(r=>r.stargazers_count)),repoCount:own.length,shipped,languages,all:raw.all,merged:raw.merged,external:raw.external,extAll:raw.extAll,latest:raw.latest,topStars:[...own].filter(r=>r.stargazers_count>0).sort((a,b)=>b.stargazers_count-a.stargazers_count).slice(0,5)};

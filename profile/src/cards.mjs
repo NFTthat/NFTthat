@@ -32,9 +32,9 @@ function project(p){
 }
 function history(s,url){
  const list=s.history, peak=Math.max(1,...list.map(y=>y.total));
- return make('history','Contribution totals by year: '+list.map(y=>y.year+' '+y.total).join('; '),url,HALF,302,t=>
+ return make('history','Contribution totals by year: '+list.map(y=>y.year+' '+y.total).join('; '),url,HALF,394,t=>
   heading('Contribution history',HALF,t)+txt(25,88,fmt(s.total),t.fg,43,800)+txt(25,111,'all-time profile contributions',t.muted,17)+
-  list.map((y,i)=>{const k=147+i*29;return tag(25,k,String(y.year),t,16)+rect(100,k-12,236,14,t.soft,4)+rect(100,k-12,236*y.total/peak,14,t.accent,4,'class="fill" style="animation-delay:'+i*.06+'s"')+txt(386,k,fmt(y.total),t.fg,18,700,'text-anchor="end"')}).join(''));
+  list.map((y,i)=>{const k=147+i*29;return tag(25,k,String(y.year),t,16)+rect(100,k-12,236,14,t.soft,4)+rect(100,k-12,236*y.total/peak,14,t.accent,4,'class="fill" style="animation-delay:'+i*.06+'s"')+txt(386,k,fmt(y.total),t.fg,18,700,'text-anchor="end"')}).join('')+line(25,301,389,301,t.line)+tag(25,329,'MOST ACTIVE YEAR',t,14)+txt(25,367,String(list.reduce((a,b)=>a.total>=b.total?a:b).year),t.fg,31,750)+txt(389,365,fmt(peak)+' contributions',t.accent,18,700,'text-anchor="end"'));
 }
 function languages(s,url){
  const ls=s.languages, peak=Math.max(1,...ls.map(l=>l.pct));
@@ -78,7 +78,7 @@ function pulls(s,url){
 }
 function merges(s,c,url){
  const title='Latest external merges';
- return make('merges',title+': '+s.latest.map(p=>p.title+' ('+p.repo+' #'+(p.number??p.url.split('/').pop())+' · '+p.at.slice(0,10)+')').join('; '),url,HALF,54+Math.max(1,s.latest.length)*88,t=>
+ return make('merges',title+': '+s.latest.map(p=>p.title+' ('+p.repo+' #'+(p.number??p.url.split('/').pop())+' · '+p.at.slice(0,10)+')').join('; '),url,HALF,Math.max(394,54+Math.max(1,s.latest.length)*88),t=>
  heading(title,HALF,t)+(s.latest.length?s.latest.map((p,i)=>{
  const y=76+i*88, title=fit(p.title,345,19);let a=title,b='';
  if(title!==p.title){const left=title.replace(/…$/,'');const cut=left.lastIndexOf(' ');if(cut>10){a=left.slice(0,cut);b=fit(p.title.slice(cut+1),345,18);}}
