@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {collect} from './collect.mjs';
@@ -20,7 +21,15 @@ export function generate(cfg,raw,template){
       files.set('profile/dist/'+card.id+'-'+mode+'.svg',xml);
     }
   }
-  const readme=renderReadme(template,cfg,stats,cards);
+  // Keep the readable stable filenames for direct use; README uses content-addressed
+  // copies so CDN/browser caching cannot hide new statistics or design changes.
+  const readme=renderReadme(template,cfg,stats,cards).replace(/(srcset|src)="(profile\/dist\/[^"]+\.svg)"/g,(_,attr,file)=>{
+    const xml=files.get(file);if(!xml)throw Error('Missing README image '+file);
+    const hash=createHash('sha256').update(xml).digest('hex').slice(0,12);
+    const versioned=file.replace(/\.svg$/,'-'+hash+'.svg');
+    files.set(versioned,xml);
+    return attr+'="'+versioned+'"';
+  });
   if(readme.includes('{{'))throw Error('Unresolved template');
   for(const [,file] of readme.matchAll(/(?:srcset|src)="(profile\/dist\/[^"]+)"/g))if(!files.has(file))throw Error('Missing README image '+file);
   files.set('README.md',readme);
