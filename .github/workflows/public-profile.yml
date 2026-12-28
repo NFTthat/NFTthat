@@ -205,14 +205,18 @@ jobs:
           
           const nav='[Portfolio](https://nansel.online/) · [Résumé](https://nansel.online/assets/documents/Nansel-Rimsah-CV.pdf) · [LinkedIn](https://www.linkedin.com/in/nansel/) · [X](https://x.com/NanselRim) · [Writing](https://nansel.substack.com/) · [Email](mailto:nftthatt@gmail.com)';
           const sections=[
-           pic('hero-v2','Nansel Rimsah · Open to remote work','https://nansel.online/'),nav,
+           '# Nansel Rimsah',
+           'Product-minded software builder in Abuja. Frontend, product design and developer communities.',nav,
+           "## 2026 in code\n\n[![Nansel Rimsah’s 2026 Git Wrapped card — open the interactive year in review](https://git-wrapped.com/api/github/wrapped-card?username=NFTthat&theme=0)](https://git-wrapped.com/2026?theme=0&u=NFTthat)\n\n[Play the interactive recap →](https://git-wrapped.com/2026?theme=0&u=NFTthat) · [See the full recap and download the card](https://git-wrapped.com/profiles/NFTthat)",
            '## GitHub activity',
+           '<details><summary>Explore the ongoing dashboard</summary>',
            pic('score-v2','Contribution and GitHub account totals',githubLink,49)+pic('streak-v2','Streak and activity totals',activityUrl,49),
            pic('language-v2','Top languages',githubLink+'?tab=repositories'),
            pic('year-v2','Contributions this year',activityUrl,49)+pic('merges-v2','Recent merged pull requests',prLink,49),
            pic('oss-v2','Public pull request totals',prLink),pic('heat-v2','Animated public contribution grid',activityUrl),
            pic('now-v2','What I am working on','https://nansel.online/#about'),
            pic('experience-v2','Selected experience','https://nansel.online/#work',49)+pic('learning-v2','Education and learning','https://cs50.harvard.edu/x/',49),
+           '</details>',
            '## Featured projects',
            ...Array.from({length:Math.ceil(projects.length/2)},(_,i)=>projects.slice(i*2,i*2+2).map(([id,name,desc,tone,href])=>pic('project-'+id,name+' — '+desc,href,49)).join('')),
            '## Recently shipped',
