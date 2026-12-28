@@ -82,165 +82,180 @@ jobs:
           const stars=sum(own.map(r=>r.stargazers_count));
           const days=d.years.flatMap(y=>y.days).sort((a,b)=>a.date.localeCompare(b.date));
           if(!d.years.length||!days.length||d.external>d.merged||d.merged>d.all||![stars,d.external,d.all,d.merged].every(Number.isSafeInteger))throw Error('Invalid snapshot; leaving prior cards alone');
-          const cutoff=Date.now()-364*86400000, recent=days.filter(x=>Date.parse(x.date)>=Date.parse(date(new Date(cutoff))));
-          let streak=0, best=0, run=0;
-          for(const k of recent){run=k.contributionCount?run+1:0;best=Math.max(best,run);}
-          for(let i=recent.length-1;i>=0;i--){if(recent[i].contributionCount)streak++;else if(recent[i].date!==date(now))break;}
           const langs=Object.entries(d.byLang).sort((a,b)=>b[1]-a[1]).slice(0,6);
           const totalLang=sum(Object.values(d.byLang));
-          const C={light:{bg:'#f2f0e8',ink:'#17251b',sub:'#41574a',line:'#b5c6b5',accent:'#32764b',zero:'#dce5d8',grid:['#c0ddaf','#89b881','#4d985e','#256140']},dark:{bg:'#121c16',ink:'#f6f2e6',sub:'#b5c6b7',line:'#395242',accent:'#c7ed81',zero:'#263d2e',grid:['#396247','#558653','#8db85d','#caed80']}};
-          const w=840, output=[];
           const txt=(x,y,s,ink,size=17,weight=500)=>'<text x="'+x+'" y="'+y+'" fill="'+ink+'" font-size="'+size+'" font-weight="'+weight+'">'+esc(s)+'</text>';
           const rect=(x,y,width,h,fill,rx=5)=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,width)+'" height="'+h+'" fill="'+fill+'" rx="'+rx+'"/>';
-          const svg=(title,description,c,h,inner)=>'<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-labelledby="t d"><title id="t">'+esc(title)+'</title><desc id="d">'+esc(description)+'</desc>'+rect(0,0,w,h,c.bg,21)+'<g font-family="system-ui,Segoe UI,sans-serif">'+txt(28,36,title.toUpperCase(),c.accent,17,730)+inner+'</g></svg>';
-          const save=(id,title,body,description,h)=>{for(const [mode,c] of Object.entries(C))output.push([id+'-'+mode+'.svg',svg(title,description,c,h,body(c))]);};
-          const summary=[['Contributions',sum(d.years.map(y=>y.total))],['Public repositories',d.repos.length],['Stars received',stars],['Followers',d.user.followers]];
-          save('summary','The GitHub record',c=>summary.map(([k,v],i)=>txt(28+i*203,91,nf(v),c.ink,35,750)+txt(28+i*203,119,k,c.sub,16)).join('')+txt(28,153,'Public GitHub data · stars received across owned, non-fork repositories',c.sub,14),summary.map(([k,v])=>k+': '+v).join(', '),176);
-          const op=[['PRs opened',d.all],['PRs merged',d.merged],['Outside my account',d.external],['Active days · 12m',recent.filter(x=>x.contributionCount).length]];
-          save('pull-requests','Pull requests & participation',c=>op.map(([k,v],i)=>txt(28+i*203,90,nf(v),c.ink,34,750)+txt(28+i*203,119,k,c.sub,16)).join('')+txt(28,153,d.extAll+' public PRs opened outside my account · '+streak+'-day current / '+best+'-day longest streak this year of activity',c.sub,14),op.map(([k,v])=>k+': '+v).join(', '),176);
-          save('calendar','Activity · trailing 12 months',c=>{
-            const first=new Date(recent[0].date+'T00:00:00Z');
-            const start=first.getTime()-first.getUTCDay()*86400000;
-            const max=Math.max(1,...recent.map(x=>x.contributionCount));
-            const squares=recent.map(k=>{const col=Math.floor((Date.parse(k.date)-start)/(7*86400000));const color=k.contributionCount?c.grid[Math.min(3,Math.floor((k.contributionCount-1)/max*4))]:c.zero;return rect(28+col*14,61+k.weekday*14,11,11,color,2);}).join('');
-            const months=Array.from({length:12},(_,i)=>{const m=new Date(Date.UTC(year,now.getUTCMonth()-11+i,1));const key=date(m).slice(0,7);return [m.toLocaleString('en',{month:'short',timeZone:'UTC'}),sum(recent.filter(k=>k.date.startsWith(key)).map(k=>k.contributionCount))];});
-            const peak=Math.max(1,...months.map(x=>x[1]));return squares+months.map(([m,n],i)=>rect(29+i*66,226-(n/peak)*46,39,(n/peak)*46,c.accent,3)+txt(30+i*66,248,m,c.sub,13)).join('')+txt(28,278,'Daily activity above · monthly totals below',c.sub,14);
-          },'GitHub contribution calendar and monthly activity',306);
-          const hist=d.years.slice(-7);
-          save('history','Contribution history',c=>hist.map(({year,total},i)=>txt(28,72+i*30,year,c.sub,16)+rect(93,57+i*30,598*total/Math.max(1,...hist.map(y=>y.total)),18,c.accent,3)+txt(739,72+i*30,nf(total),c.ink,16,700)).join(''),hist.map(y=>y.year+': '+y.total).join(', '),72+hist.length*30);
-          save('languages','Languages in public source',c=>(langs.length?langs.map(([k,b],i)=>txt(28,71+i*33,clip(k,23),c.ink,16,680)+rect(220,56+i*33,500*(b/totalLang),18,c.accent,4)+txt(752,71+i*33,Math.round(b/totalLang*100)+'%',c.sub,15)).join(''):txt(28,75,'No language data was reported for the selected repositories.',c.sub,16))+txt(28,82+Math.max(1,langs.length)*33,'Bytes reported by GitHub from up to 16 recently pushed public, non-fork repositories',c.sub,14),langs.map(([k,b])=>k+' '+Math.round(b/totalLang*100)+'%').join(', '),111+Math.max(1,langs.length)*33);
-          const starsList=own.filter(r=>r.stargazers_count>0).sort((a,b)=>b.stargazers_count-a.stargazers_count).slice(0,5);
-          const shipped=own.filter(r=>r.name.toLowerCase()!==U.toLowerCase()).slice(0,4);
-          const links=arr=>arr.map(r=>'- ['+String(r.name).replace(/[^\w.-]/g,' ')+']('+r.html_url+')'+(r.stargazers_count?' · ★ '+r.stargazers_count:'')).join('\n');
-          save('focus','What I build now',c=>txt(28,76,'Frontend engineering · product design · developer communities',c.ink,22,730)+txt(28,113,'Tech & Sun: website engineering and communications',c.sub,17)+txt(28,143,'Green Goods: initial brand, product rollout and onboarding',c.sub,17)+txt(28,173,'Learning: Harvard CS50x, in progress',c.sub,17)+txt(28,206,'React · Next.js · TypeScript · Tailwind CSS · Git · Figma',c.accent,15,700),'Current focus, experience, learning and toolkit',230);
-          const githubLink='https://github.com/'+U;
-          const pictures=[['summary','Public repositories, contributions, stars and followers',githubLink],['pull-requests','Public pull requests and external contributions','https://github.com/search?q='+encodeURIComponent('author:'+U+' is:pr is:public')+'&amp;type=pullrequests'],['calendar','Contribution calendar and monthly activity',githubLink+'#year-list-container'],['history','Contribution totals by calendar year',githubLink+'#year-list-container'],['languages','Language use in public repositories',githubLink+'?tab=repositories'],['focus','Current focus, experience, learning and toolkit','https://nansel.online/#about']].map(([id,alt,href])=>'<a href="'+href+'"><picture><source media="(prefers-color-scheme: dark)" srcset="'+P+'/'+id+'-dark.svg"><img src="'+P+'/'+id+'-light.svg" width="100%" alt="'+alt+'"></picture></a>').join('\n\n');
-          const merges=d.latest.map(p=>'- ['+String(p.title).replace(/[\[\]\\<>\r\n]/g,' ')+']('+p.url+') · '+p.repo+' · '+p.at.slice(0,10)).join('\n');
-          const body='## GitHub activity\n\n'+pictures+'\n\n<details>\n<summary><b>Recent public merges · starred repositories · recent pushes</b></summary>\n\n**Merged pull requests outside my account**\n\n'+(merges||'No public external merges were returned.')+'\n\n**Most-starred owned repositories**\n\n'+(links(starsList)||'No stars were reported for owned public repositories.')+'\n\n**Recently pushed public repositories**\n\n'+(links(shipped)||'No recent public repositories were returned.')+'\n\n</details>\n\n<sub>Live GitHub data checked '+date(now)+' UTC. Repository and PR details are public only. Calendar values follow the public profile and can include GitHub’s anonymous contribution counts. Recent merges come from the latest updated public results.</sub>';
-          
-          const arts={
-            lime:['#c8f44f','#202906'],violet:['#7439ed','#fff8ff'],cyan:['#48bdf7','#092734'],
-            orange:['#ff8452','#2d140b'],mint:['#39dfb0','#082a22'],gold:['#ffbd45','#281902']
-          };
-          const pal=(c,k)=>k==='ink'?[c.bg,c.ink]:arts[k];
-          const M='<style>.orbit{transform-box:fill-box;transform-origin:center;animation:orbit 4s ease-in-out 2}.signal{animation:signal 3s ease-in-out 2}.sweep{animation:sweep 3.6s linear 2;opacity:0}@keyframes orbit{50%{transform:translateY(-12px) rotate(12deg)}}@keyframes signal{50%{opacity:.35}}@keyframes sweep{0%{transform:translateX(0);opacity:0}15%,80%{opacity:.85}100%{transform:translateX(728px);opacity:0}}@media(prefers-reduced-motion:reduce){.orbit,.signal,.sweep{animation:none}}</style>';
-          const svg2=(id,title,desc,fg,bg,W,H,markup)=>'<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-labelledby="'+id+'T '+id+'D"><title id="'+id+'T">'+esc(title)+'</title><desc id="'+id+'D">'+esc(desc)+'</desc>'+M+rect(0,0,W,H,bg,18)+'<g font-family="system-ui,Segoe UI,sans-serif">'+markup(fg,bg)+'</g></svg>';
-          function visual(id,title,desc,tone,W,H,markup){
-           for(const [mode,c] of Object.entries(C)){const [bg,fg]=pal(c,tone);output.push([id+'-'+mode+'.svg',svg2(id,title,desc,fg,bg,W,H,(a,b)=>markup(a,b,c))]);}
+          const PFX='wrap';
+          const recap=d.years.find(y=>y.year===(now.getUTCMonth()===11?year:year-1))??d.years.at(-1);
+          const series=recap.days;
+          const active=series.filter(x=>x.contributionCount>0).length;
+          let longest=0, chain=0, endDate='';
+          for(const day of series){
+            chain=day.contributionCount?chain+1:0;
+            if(chain>longest){longest=chain;endDate=day.date;}
           }
-          const allContrib=sum(d.years.map(y=>y.total)), activeCount=recent.filter(x=>x.contributionCount>0).length;
-          const nowYear=d.years.at(-1);
-          const repoCount=d.repos.length;
-          const prLink='https://github.com/search?q='+encodeURIComponent('author:'+U+' is:pr is:public')+'&amp;type=pullrequests';
-          const activityUrl=githubLink+'#year-list-container';
+          const startDate=longest?date(new Date(Date.parse(endDate)-(longest-1)*86400000)):'';
+          const allContrib=sum(d.years.map(y=>y.total));
+          const github='https://github.com/'+U;
+          const cal=github+'?tab=overview&amp;from='+recap.year+'-12-01&amp;to='+recap.year+'-12-31';
+          const repos=github+'?tab=repositories';
+          const results=(qualifiers)=>'https://github.com/search?q='+encodeURIComponent('author:'+U+' is:pr is:public '+qualifiers)+'&amp;type=pullrequests';
+          const starsList=own.filter(r=>r.stargazers_count>0).sort((a,b)=>b.stargazers_count-a.stargazers_count).slice(0,6);
+          const shipped=own.filter(r=>r.name.toLowerCase()!==U.toLowerCase()).slice(0,6);
+          const palette={
+           ink:['#141320','#fff5e8','#ddff60','#ee5bae'],
+           blue:['#3932eb','#fff8ee','#e1ff64','#f366b2'],
+           lime:['#e1ff64','#161527','#3b28c8','#f56aae'],
+           pink:['#f37bb8','#23132a','#3825be','#e4ff6b'],
+           cream:['#f9efdc','#251b68','#402ecc','#ed72b2'],
+           violet:['#5b28ce','#fff5e8','#e5ff6d','#f676c0'],
+           orange:['#ffc26b','#241331','#381fb1','#fb7abc'],
+           sky:['#b8e4ff','#1a1940','#3829c7','#f881bc']
+          };
+          const MOTION='<style>.arrive{animation:arrive .85s cubic-bezier(.15,.82,.22,1) both}.orb{transform-box:fill-box;transform-origin:center;animation:orb 13s linear infinite}.drift{animation:drift 4.1s ease-in-out infinite alternate}.bars{transform-box:fill-box;transform-origin:0 100%;animation:bars .95s cubic-bezier(.15,.82,.22,1) both}.scan{animation:scan 5s ease-in-out infinite}.shine{animation:shine 3.2s ease-in-out infinite}.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.5s .1s ease-out forwards}@keyframes arrive{from{opacity:0;transform:translateY(17px)}}@keyframes orb{to{transform:rotate(360deg)}}@keyframes drift{to{transform:translateY(-13px)}}@keyframes bars{from{transform:scale(0.65,0.07);opacity:.2}}@keyframes scan{0%,9%{transform:translateX(0);opacity:0}20%,75%{opacity:.55}90%,100%{transform:translateX(750px);opacity:0}}@keyframes shine{50%{opacity:.35}}@keyframes draw{to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.arrive,.orb,.drift,.bars,.scan,.shine,.draw{animation:none}.scan{opacity:0}.draw{stroke-dashoffset:0}}</style>';
+          const label=(x,y,s,color,size=14)=>'<g font-family="ui-monospace,SFMono-Regular,Consolas,monospace" letter-spacing="1.5">'+txt(x,y,s,color,size,700)+'</g>';
+          const circle=(x,y,r,f,cls='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" class="'+cls+'"/>';
+          const g=(c,s)=>'<g class="'+c+'">'+s+'</g>';
+          const sparkle=(x,y,f,scale=1)=>'<g transform="translate('+x+' '+y+') scale('+scale+')"><path d="M0 -35 Q5 -5 35 0 Q5 5 0 35 Q-5 5 -35 0 Q-5 -5 0 -35Z" fill="'+f+'"/></g>';
+          const outputCard=[];
+          function card(id,alt,tone,W,H,n,section,cta,draw){
+            const [bg,ink,hit,accent]=palette[tone], top=W<500?21:28, rail=(W-top*2-7*5)/8;
+            const progress=n?Array.from({length:8},(_,i)=>'<rect x="'+(top+i*(rail+5))+'" y="12" width="'+rail+'" height="3" rx="1.5" fill="'+ink+'" opacity="'+(i<n?'.92':'.2')+'"/>').join(''):'';
+            const base='<rect x="0" y="0" width="'+W+'" height="'+H+'" rx="19" fill="'+bg+'"/><rect x="1" y="1" width="'+(W-2)+'" height="'+(H-2)+'" rx="18" fill="none" stroke="'+ink+'" opacity=".14"/>';
+            const kicker=label(top,n?42:31,(n?String(n).padStart(2,'0')+' / 08   ':'')+section,ink,W<500?12:14);
+            const footer=cta?label(top,H-19,cta+' ↗',ink,W<500?12:13):'';
+            const xml='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-labelledby="t"><title id="t">'+esc(alt)+'</title>'+MOTION+base+progress+'<g font-family="system-ui,Segoe UI,sans-serif">'+kicker+draw(ink,hit,accent,bg)+footer+'</g></svg>';
+            outputCard.push([PFX+'-'+id+'.svg',xml]);
+          }
+          const chapter=(id,alt,tone,W,H,n,section,cta,draw)=>card(id,alt,tone,W,H,n,section,cta,draw);
           const projects=[
-           ['techsun','Tech & Sun','Website engineering · shipped','lime','https://nansel.online/project-tech-and-sun.html','T'],
-           ['goods','Green Goods','Brand, launch and onboarding','violet','https://nansel.online/#green-goods','G'],
-           ['folios','Workfolios','Founder build · public prototype','cyan','https://workfolios.vercel.app/','W'],
-           ['guild','Greenpill Dev Guild','Visual identity and publishing','mint','https://nansel.online/#dev-guild','D'],
-           ['oak','OakChain','Website and educational outreach','orange','https://nansel.online/#oakchain','O']
+           ['techsun','Tech & Sun','Built the organization’s website','lime','https://nansel.online/project-tech-and-sun.html'],
+           ['goods','Green Goods','Initial identity, rollout & onboarding','pink','https://nansel.online/#green-goods'],
+           ['folios','Workfolios','Founder build · public prototype','sky','https://workfolios.vercel.app/'],
+           ['guild','Greenpill Dev Guild','Brand identity & public goods media','violet','https://nansel.online/#dev-guild'],
+           ['oak','OakChain','Co-founder · website & outreach','orange','https://nansel.online/#oakchain']
           ];
-          const dot=(x,y,r,f,cl='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" class="'+cl+'"/>';
-          const head=(label,n,items,foot,tone)=>{
-           visual(label,label,items.map(x=>x.join(' ')).join(', '),tone,420,238,(fg,bg)=>{
-            const bar=recent.slice(-21); const m=Math.max(1,...bar.map(i=>i.contributionCount));
-            return txt(22,31,n,fg,16,720)+txt(22,91,items[0][0],fg,53,780)+txt(23,116,items[0][1],fg,15,650)+
-             '<g opacity=".3">'+bar.map((k,i)=>rect(24+i*17,171-38*k.contributionCount/m,10,Math.max(2,38*k.contributionCount/m),fg,2)).join('')+'</g>'+
-             items.slice(1).map((p,i)=>txt(22+i*130,196,p[0],fg,20,750)+txt(22+i*130,216,p[1],fg,12)).join('')+dot(382,35,9,fg,'signal');
-           });
-          };
-          visual('hero-v2','Nansel Rimsah','Product-minded software builder in Abuja, open to remote work','ink',840,276,(fg,bg,c)=>
-           txt(28,49,'BUILDER INDEX  /  ABUJA, NG',c.accent,15,750)+txt(26,123,'Nansel',fg,64,800)+txt(26,180,'Rimsah.',c.accent,64,800)+txt(30,220,'Frontend engineering · Product · Community',c.sub,18,620)+txt(30,245,'Open to remote roles and scoped contracts',c.sub,15)+
-           '<g class="orbit">'+dot(681,126,77,arts.lime[0])+dot(620,184,32,arts.violet[0])+dot(748,182,28,arts.orange[0])+'</g>'+dot(765,73,9,arts.cyan[0],'signal')+'<path d="M585 232h197M611 49h139" stroke="'+c.line+'" stroke-dasharray="6 8"/>');
-          head('score-v2','01 / CONTRIBUTIONS',[[nf(allContrib),'profile-visible contributions'],[nf(repoCount),'public repos'],[nf(stars),'stars received'],[nf(d.user.followers),'followers']],null,'violet');
-          head('streak-v2','02 / ACTIVITY',[[nf(streak)+' days','current streak'],[nf(best),'longest / 12m'],[nf(activeCount),'active days'],[nf(sum(recent.map(k=>k.contributionCount))),'contributions / 12m']],null,'lime');
-          visual('language-v2','Languages','Public source language mix','cyan',840,151,(fg,bg)=>{
-           const cols=['#3320a5','#dd5e2e','#246c6a','#ffe969','#172f6e','#30333a'];
-           let pos=24;
-           const bars=langs.map(([k,n],i)=>{const nWidth=totalLang?790*n/totalLang:0;const tag=rect(pos,100,nWidth,12,cols[i%cols.length],4);pos+=nWidth;return tag;}).join('');
-           return txt(24,34,'LANGUAGE MIX  /  PUBLIC SOURCE',fg,14,740)+txt(23,77,langs[0]?langs[0][0]+' · '+Math.round(langs[0][1]*100/totalLang)+'%':'No languages reported',fg,33,800)+bars+txt(24,135,langs.map(([k,n])=>k+' '+Math.round(n*100/totalLang)+'%').join('  /  '),fg,13,600);
+          chapter('intro','Nansel Rimsah — '+recap.year+' in code','blue',840,282,1,'BUILDER WRAPPED • @NFTTHAT','VIEW PORTFOLIO',(ink,hit,accent,bg)=>
+           g('arrive','<g letter-spacing="-3">'+txt(24,118,recap.year+' in code.',hit,74,900)+'</g>'+txt(29,176,'Nansel Rimsah',ink,39,850)+txt(30,209,'Frontend · Product design · Developer communities',ink,19,600))+
+           g('orb','<path d="M650 85a74 74 0 1 1-1 0m0 14a60 60 0 1 0 1 0" fill="'+hit+'" fill-rule="evenodd"/>'+circle(653,85,12,accent)+circle(699,222,10,ink))+
+           g('drift',sparkle(650,159,accent,1.3)+sparkle(757,91,hit,.46)+sparkle(559,219,ink,.38)));
+          chapter('contributions',nf(recap.total)+' contributions in '+recap.year,'pink',420,265,2,'CONTRIBUTIONS','VIEW YOUR CONTRIBUTION CALENDAR',(ink,hit,accent)=>
+           g('arrive',txt(20,137,nf(recap.total),hit,75,900)+txt(23,165,'contributions in '+recap.year,ink,19,730)+txt(23,211,nf(allContrib)+' across your public profile history',ink,14,650))+
+           g('drift',sparkle(356,110,hit,.7)+sparkle(384,80,ink,.23)));
+          chapter('streak',longest+'-day longest streak, '+active+' active days in '+recap.year,'blue',420,265,3,'LONGEST STREAK','VIEW ACTIVE DAYS',(ink,hit,accent)=>
+           g('arrive',txt(20,137,longest+' days',hit,65,900)+txt(23,166,'longest run · '+nf(active)+' days active',ink,17,720))+
+           g('bars',Array.from({length:13},(_,i)=>'<rect x="'+(24+i*24)+'" y="190" width="17" height="17" rx="4" fill="'+hit+'" opacity="'+(i<Math.min(longest,13)?'1':'.22')+'"/>').join(''))+
+           (startDate?txt(23,227,startDate.slice(5)+' → '+endDate.slice(5)+' (UTC)',ink,13):'')+g('shine',circle(370,121,13,accent)));
+          chapter('languages',langs.length?'Public source languages: '+langs.map(([k,n])=>k+' '+Math.round(n*100/totalLang)+'%').join(', '):'No public source languages reported','lime',840,231,4,'LANGUAGES','EXPLORE PUBLIC REPOSITORIES',(ink,hit,accent)=>{
+           let x=28; const cols=[hit,'#ef5baa','#006c64','#ff912e','#27202d','#3470d3'];
+           const bar=langs.map(([k,v],i)=>{const w=780*v/totalLang;const part=rect(x,116,Math.max(0,w-2),17,cols[i],4);x+=w;return part;}).join('');
+           return g('arrive',txt(27,95,langs.length?clip(langs[0][0],28)+' · '+Math.round(langs[0][1]*100/totalLang)+'%':'No language data yet',hit,44,890))+
+           g('bars',bar)+langs.map(([k,n],i)=>circle(33+i%3*260,158+Math.floor(i/3)*27,4,cols[i])+txt(45+i%3*260,163+Math.floor(i/3)*27,clip(k,23)+'  '+Math.round(n*100/totalLang)+'%',ink,15,710)).join('');
           });
-          visual('year-v2','Year in focus','Contribution history','orange',420,225,(fg)=>{
-           const h=d.years.slice(-7), m=Math.max(1,...h.map(y=>y.total));
-           const coords=h.map((y,i)=>[25+i*370/Math.max(1,h.length-1),186-y.total*56/m]);
-           return txt(23,32,'YEAR IN FOCUS',fg,15,750)+txt(23,93,nowYear.year,fg,54,800)+txt(24,117,nf(nowYear.total)+' contributions this year',fg,15,650)+'<polyline points="'+coords.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+fg+'" stroke-width="3"/>'+coords.map(p=>dot(p[0],p[1],5,fg)).join('');
+          const history=d.years.slice(-5);
+          chapter('history','Contribution history: '+history.map(y=>y.year+': '+y.total).join(', '),'cream',420,280,5,'THE LONG VIEW','VIEW CONTRIBUTION HISTORY',(ink,hit,accent)=>{
+           const peak=Math.max(1,...history.map(y=>y.total));
+           return txt(22,79,'Year by year',hit,32,880)+history.map((y,i)=>label(23,116+i*27,y.year,ink,12)+g('bars',rect(82,103+i*27,188*y.total/peak,13,i===history.length-1?hit:accent,4))+txt(286,116+i*27,nf(y.total),ink,14,750)).join('');
           });
-          visual('merges-v2','Recent merges','Recently merged public pull requests','ink',420,225,(fg,bg,c)=>txt(21,33,'RECENT MERGES',c.accent,15,740)+(d.latest.length?d.latest.slice(0,4).map((p,i)=>dot(26,60+i*40,4,c.accent)+txt(39,64+i*40,clip(p.title,42),fg,14,650)+txt(39,79+i*40,clip(p.repo,44),c.sub,11)).join(''):txt(21,68,'No recent external merges reported.',fg,15)));
-          visual('oss-v2','Open source','Public pull request participation','mint',840,170,(fg)=>txt(26,31,'OPEN SOURCE  /  PUBLIC PULL REQUESTS',fg,15,740)+txt(24,109,nf(d.merged),fg,63,800)+txt(27,135,'pull requests merged',fg,18,680)+txt(295,80,nf(d.external)+' merged outside my account',fg,22,730)+txt(295,111,nf(d.all)+' opened  ·  '+nf(d.extAll)+' opened outside my account',fg,17,600));
-          visual('heat-v2','Moving contribution grid','Profile-visible contributions in the past year with animated scan','ink',840,180,(fg,bg,c)=>{
-           const first=new Date(recent[0].date+'T00:00:00Z'), start=first.getTime()-first.getUTCDay()*86400000;
-           const grid=recent.map(k=>{const col=Math.floor((Date.parse(k.date)-start)/(7*86400000));return rect(29+col*14,55+k.weekday*13,11,10,k.contributionCount?arts.lime[0]:c.zero,2);}).join('');
-           return txt(28,30,'CONTRIBUTION GRID  /  12 MONTHS',c.accent,15,750)+grid+txt(29,161,nf(activeCount)+' active days · '+nf(sum(recent.map(k=>k.contributionCount)))+' contributions',c.sub,14)+
-           '<rect class="sweep" x="28" y="49" width="25" height="104" rx="4" fill="'+arts.cyan[0]+'" opacity=".18"/>';
+          chapter('stars',nf(stars)+' stars received across '+own.length+' owned public repositories','orange',420,280,6,'REPOSITORY STARS','VIEW MOST-STARRED REPOSITORIES',(ink,hit,accent)=>
+           g('arrive',txt(20,127,nf(stars),hit,71,900)+txt(24,152,'stars received · across owned public repos',ink,14,680))+
+           g('drift',sparkle(352,106,hit,.74))+starsList.slice(0,3).map((r,i)=>txt(23,182+i*23,clip(r.name,26),ink,15,760)+txt(339,182+i*23,'★ '+nf(r.stargazers_count),hit,15,780)).join(''));
+          chapter('pulls',d.all+' public PRs opened, '+d.merged+' merged, '+d.external+' merged outside my account','violet',840,239,7,'PULL REQUESTS','EXPLORE PUBLIC PULL REQUESTS',(ink,hit,accent)=>
+           g('arrive',[[d.all,'opened'],[d.merged,'merged'],[d.external,'merged in other accounts']].map(([n,s],i)=>txt(26+i*257,117,nf(n),hit,62,890)+txt(29+i*257,145,s,ink,17,730)).join(''))+
+           (d.latest[0]?txt(29,180,'Recent external merge: '+clip(d.latest[0].title,69),ink,16,650):txt(29,180,'Public pull requests · all time',ink,16,650))+g('shine',sparkle(783,78,accent,.45)));
+          chapter('graph',nf(active)+' active days in '+recap.year+' — animated calendar and monthly contribution trend','ink',840,313,8,'THE ACTIVITY MAP','EXPLORE THE CONTRIBUTION GRID',(ink,hit,accent,bg)=>{
+           const jan=Date.UTC(recap.year,0,1), base=jan-new Date(jan).getUTCDay()*86400000;
+           const byMonth=Array.from({length:12},(_,i)=>sum(series.filter(k=>Number(k.date.slice(5,7))===i+1).map(k=>k.contributionCount)));
+           const peak=Math.max(1,...byMonth), intensity=Math.max(1,...series.map(k=>k.contributionCount));
+           const points=byMonth.map((value,i)=>[37+i*69,247-60*value/peak]);
+           const path=points.map(([x,y],i)=>(i?'L':'M')+x+' '+y).join(' ');
+           return series.map(k=>{
+            const col=Math.floor((Date.parse(k.date)-base)/604800000);
+            return '<rect x="'+(29+col*14.5)+'" y="'+(58+k.weekday*14)+'" width="10" height="10" rx="2" fill="'+(k.contributionCount?hit:ink)+'" opacity="'+(k.contributionCount?.40+.60*k.contributionCount/intensity:.12)+'"/>';
+           }).join('')+'<rect class="scan" x="30" y="53" width="18" height="103" rx="5" fill="'+accent+'" opacity="0"/>'+
+           '<path d="'+path+'" stroke="'+accent+'" opacity=".32" stroke-width="2" fill="none"/><path class="draw" pathLength="1" d="'+path+'" stroke="'+accent+'" stroke-width="3" fill="none"/>'+
+           points.map(([x,y],i)=>circle(x,y,3,hit)+label(x-9,270,['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][i],ink,10)).join('');
           });
-          const bands=[
-           ['now-v2','NOW',['Building and maintaining real products','Learning through Harvard CS50x','Open to frontend, product and DevRel'],'ink'],
-           ['experience-v2','EXPERIENCE',['Tech & Sun · Website engineering','Green Goods · Product release & onboarding','OakChain · Website & outreach'],'ink'],
-           ['learning-v2','EDUCATION & LEARNING',['Harvard CS50x · in progress','Software, product design & public learning','Publish work and share what was learned'],'ink'],
-           ['writing-v2','LATEST WRITING',['The Near Perspective','Regen Ink','Notes about building and growing food'],'ink'],
-           ['stack-v2','TECH STACK',['React  ·  Next.js  ·  TypeScript','Tailwind CSS  ·  Git  ·  Figma','Frontend, design systems and product delivery'],'ink'],
-           ['connect-v2','CONNECT',['Portfolio  ·  Email  ·  LinkedIn  ·  X  ·  Substack','Open to remote work and collaborations'],'ink']
+          const extras=[
+           ['now','Now','Tech & Sun · website and community','Open to remote frontend and product work','sky','https://nansel.online/#about'],
+           ['experience','Experience','Tech & Sun · Green Goods · OakChain','Engineering, launch, brand & community','cream','https://nansel.online/#work'],
+           ['learning','Learning','Harvard CS50x · in progress','Computer science foundations','lime','https://cs50.harvard.edu/x/'],
+           ['stack','Toolkit','React · Next.js · TypeScript · Tailwind','Git · Figma · Design systems','sky','https://nansel.online/#technical-case-study'],
+           ['writing','Writing','Diverse Perspectives','Notes on building and growing food','pink','https://nansel.substack.com/']
           ];
-          for(const [id,title,lines,tone] of bands){
-           const W=['experience-v2','learning-v2'].includes(id)?420:840;
-           visual(id,title,lines.join('. '),tone,W,154,(fg,bg,c)=>txt(21,34,title,c.accent,16,750)+lines.map((l,i)=>dot(25,58+i*29,4,[arts.lime[0],arts.cyan[0],arts.orange[0]][i])+txt(40,64+i*29,clip(l,W===420?42:82),fg,17,i===0?720:500)).join(''));
+          function tile(id,title,line,sub,tone,W=420,kicker='BUILDER NOTES'){
+           card(id,[title,line,sub].filter(Boolean).join(' — '),tone,W,137,0,kicker,'',(ink,hit,accent)=>
+           g('arrive',txt(22,70,clip(title,25),hit,31,880)+txt(23,97,clip(line,48),ink,14,690)+(sub?txt(23,119,clip(sub,48),ink,13,540):''))+
+           g('shine',sparkle(W-31,29,hit,.34)));
           }
-          for(const [id,name,desc,tone,href,letter] of projects)visual('project-'+id,name,desc,tone,420,116,(fg)=>txt(18,33,letter,fg,20,790)+txt(52,52,name,fg,27,800)+txt(52,81,desc,fg,14,650)+txt(378,42,'↗',fg,23,750));
-          for(const [i,r] of shipped.entries())visual('ship-'+i,r.name,'Recent public repository push','ink',420,108,(fg,bg,c)=>txt(20,30,'PUBLIC REPOSITORY  /  RECENT PUSH',c.accent,12,750)+txt(20,65,clip(r.name,27),fg,22,770)+txt(20,88,r.pushed_at?.slice(0,10)||'Activity on GitHub',c.sub,13));
-          visual('footer-v2','Let’s build something useful','Email Nansel about a role or project','ink',840,181,(fg,bg,c)=>txt(28,46,'OPEN FOR GOOD WORK',c.accent,16,750)+txt(26,105,'Let’s build something',fg,45,800)+txt(28,152,'useful.',c.accent,46,800)+'<g class="orbit">'+dot(700,92,57,arts.lime[0])+dot(681,143,22,arts.orange[0])+dot(766,51,14,arts.violet[0])+'</g>');
-          function pic(id,alt,href,width=100){return '<a href="'+href+'"><picture><source media="(prefers-color-scheme: dark)" srcset="'+P+'/'+id+'-dark.svg"><img src="'+P+'/'+id+'-light.svg" width="'+width+'%" alt="'+esc(alt)+'"></picture></a>';}
-          
-          visual('trail-v2','Contribution trail','Animated trail across days with contributions','ink',840,122,(fg,bg,c)=>{
-           const pts=recent.slice(-48).map((d,i)=>[30+i*16.5,84-d.weekday*7]);
-           const path=pts.map((p,i)=>(i?'L':'M')+p.join(',')).join('');
-           return txt(25,30,'CONTRIBUTION TRAIL  /  LAST 48 DAYS',c.accent,15,750)+
-           '<style>.trace{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 5s ease-out 2 forwards}@keyframes draw{to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.trace{animation:none;stroke-dashoffset:0}}</style>'+
-           '<path d="'+path+'" fill="none" stroke="'+c.line+'"/><path class="trace" pathLength="1" d="'+path+'" fill="none" stroke="'+arts.lime[0]+'" stroke-width="3"/>'+
-           pts.map((p,i)=>recent.slice(-48)[i].contributionCount?dot(p[0],p[1],4,arts.cyan[0]):'').join('');
-          });
-          visual('month-v2','Last 31 days','Individual daily contributions across the past 31 days','ink',840,134,(fg,bg,c)=>{
-           const days=recent.slice(-31), peak=Math.max(1,...days.map(d=>d.contributionCount));
-           return txt(25,33,'ACTIVITY  /  LAST 31 DAYS',c.accent,15,750)+days.map((d,i)=>rect(26+i*25,105-Math.round(d.contributionCount*51/peak),17,Math.max(2,Math.round(d.contributionCount*51/peak)),d.contributionCount?arts.mint[0]:c.zero,3)).join('')+txt(25,126,nf(sum(days.map(d=>d.contributionCount)))+' contributions',c.sub,13);
-          });
-          
-          const nav='[Portfolio](https://nansel.online/) · [Résumé](https://nansel.online/assets/documents/Nansel-Rimsah-CV.pdf) · [LinkedIn](https://www.linkedin.com/in/nansel/) · [X](https://x.com/NanselRim) · [Writing](https://nansel.substack.com/) · [Email](mailto:nftthatt@gmail.com)';
+          for(const [id,title,line,sub,tone] of extras)tile(id,title,line,sub,tone,['now','stack','writing'].includes(id)?840:420);
+          for(const [id,title,line,tone] of projects)tile('project-'+id,title,line,'',tone,420,'SELECTED WORK');
+          for(const [i,r] of shipped.entries())tile('repo-'+i,r.name,'Pushed '+String(r.pushed_at??'').slice(0,10),r.stargazers_count?'★ '+nf(r.stargazers_count)+' stars':'Public repository',i%2?'cream':'sky',420,'RECENT PUSH');
+          const contact=[
+           ['site','Portfolio','nansel.online','https://nansel.online/','lime'],
+           ['cv','Résumé','Download PDF','https://nansel.online/assets/documents/Nansel-Rimsah-CV.pdf','orange'],
+           ['linkedin','LinkedIn','/in/nansel','https://www.linkedin.com/in/nansel/','sky'],
+           ['x','X','@NanselRim','https://x.com/NanselRim','pink'],
+           ['substack','Substack','Diverse Perspectives','https://nansel.substack.com/','cream'],
+           ['email','Email','Get in touch','mailto:nftthatt@gmail.com','violet']
+          ];
+          for(const [id,title,line,href,tone] of contact)tile('contact-'+id,title,line,'',tone,420,'CONNECT');
+          card('footer','Open to frontend, product and developer community roles','blue',840,178,0,'OPEN TO REMOTE WORK','EMAIL NANSEL',(ink,hit,accent)=>
+           g('arrive',txt(26,97,'Let’s build something useful.',hit,45,880)+txt(29,127,'Frontend engineering · Product design · Developer communities',ink,17,650))+g('drift',sparkle(746,85,accent,1.3)));
+          const img=(id,alt,href,W=100)=>'<a href="'+href+'"><img src="'+P+'/'+PFX+'-'+id+'.svg" width="'+W+'%" alt="'+esc(alt)+'"></a>';
+          const pair=(items)=>Array.from({length:Math.ceil(items.length/2)},(_,i)=>items.slice(i*2,i*2+2).map(([id,alt,href])=>img(id,alt,href,49)).join(''));
+          const details=(title,body)=>'<details>\n<summary><b>'+esc(title)+'</b></summary>\n\n'+body+'\n\n</details>';
+          const markdown=(s)=>String(s).replace(/[\[\]\\<>\r\n]/g,' ');
+          const repoList=(list)=>list.map(r=>'- ['+markdown(r.name)+']('+r.html_url+')'+(r.stargazers_count?' · ★ '+nf(r.stargazers_count):'')).join('\n');
+          const mergeList=d.latest.map(p=>'- ['+markdown(p.title)+']('+p.url+') · '+markdown(p.repo)+' · '+p.at.slice(0,10)).join('\n');
+          const moreMonths=Array.from({length:12},(_,i)=>{
+           const ym=recap.year+'-'+String(i+1).padStart(2,'0');
+           return '- '+ym+': '+nf(sum(series.filter(k=>k.date.startsWith(ym)).map(k=>k.contributionCount)));
+          }).filter(l=>l.slice(2,9)<=date(now).slice(0,7)).join('\n');
           const sections=[
            '# Nansel Rimsah',
-           'Product-minded software builder in Abuja. Frontend, product design and developer communities.',nav,
-           "## 2026 in code\n\n[![Nansel Rimsah’s 2026 Git Wrapped card — open the interactive year in review](https://git-wrapped.com/api/github/wrapped-card?username=NFTthat&theme=0)](https://git-wrapped.com/2026?theme=0&u=NFTthat)\n\n[Play the interactive recap →](https://git-wrapped.com/2026?theme=0&u=NFTthat) · [See the full recap and download the card](https://git-wrapped.com/profiles/NFTthat)",
+           img('intro','Nansel Rimsah · '+recap.year+' in code','https://nansel.online/'),
            '## GitHub activity',
-           '<details><summary>Explore the ongoing dashboard</summary>',
-           pic('score-v2','Contribution and GitHub account totals',githubLink,49)+pic('streak-v2','Streak and activity totals',activityUrl,49),
-           pic('language-v2','Top languages',githubLink+'?tab=repositories'),
-           pic('year-v2','Contributions this year',activityUrl,49)+pic('merges-v2','Recent merged pull requests',prLink,49),
-           pic('oss-v2','Public pull request totals',prLink),pic('heat-v2','Animated public contribution grid',activityUrl),
-           pic('now-v2','What I am working on','https://nansel.online/#about'),
-           pic('experience-v2','Selected experience','https://nansel.online/#work',49)+pic('learning-v2','Education and learning','https://cs50.harvard.edu/x/',49),
-           '</details>',
+           '[Contributions](#contributions-and-streak) · [Languages](#languages) · [Stars](#history-and-stars) · [Pull requests](#pull-requests-and-merges) · [Activity map](#activity-map) · [Projects](#featured-projects)',
+           '### Contributions and streak',
+           img('contributions',nf(recap.total)+' contributions in '+recap.year,cal,49)+img('streak',longest+'-day longest streak and '+active+' active days',cal,49),
+           '### Languages',
+           img('languages','Public source language breakdown: '+langs.map(([k,n])=>k+' '+Math.round(n*100/totalLang)+'%').join(', '),repos),
+           '### History and stars',
+           img('history',history.map(y=>y.year+': '+y.total+' contributions').join('; '),cal,49)+img('stars',stars+' stars received','https://github.com/NFTthat?tab=repositories&amp;sort=stargazers',49),
+           details('Open the list of starred repositories',repoList(starsList)||'No stars reported for owned public repositories.'),
+           '### Pull requests and merges',
+           img('pulls',d.all+' public pull requests opened and '+d.merged+' merged; '+d.external+' merged in other accounts',results('')),
+           details('Open the recent external merges',(mergeList||'No recent external merges reported.')+' \n\n[See all merged PRs in other accounts]('+results('is:merged -user:'+U).replace('&amp;','&')+')'),
+           '### Activity map',
+           img('graph','Animated contribution map with '+active+' active days in '+recap.year,cal),
+           details('Open monthly contribution totals',moreMonths),
+           '## Now, experience and learning',
+           img('now','Current work and availability',extras[0][5]),
+           ...pair(extras.slice(1,3).map(([id,title,line,sub,tone,href])=>[id,title+' — '+line,href])),
            '## Featured projects',
-           ...Array.from({length:Math.ceil(projects.length/2)},(_,i)=>projects.slice(i*2,i*2+2).map(([id,name,desc,tone,href])=>pic('project-'+id,name+' — '+desc,href,49)).join('')),
+           ...pair(projects.map(([id,title,line,tone,href])=>['project-'+id,title+' — '+line,href])),
            '## Recently shipped',
-           ...Array.from({length:Math.ceil(shipped.length/2)},(_,i)=>shipped.slice(i*2,i*2+2).map((r,j)=>pic('ship-'+(i*2+j),r.name,r.html_url,49)).join('')),
-           '## Latest writing',pic('writing-v2','Latest writing','https://nansel.substack.com/'),
+           ...(shipped.length?pair(shipped.map((r,i)=>['repo-'+i,r.name,r.html_url])):['[Browse public repositories]('+repos+')']),
+           '## Latest writing',
+           img('writing','Diverse Perspectives — writing about building and growing food',extras[4][5]),
            '[The Near Perspective](https://nansel.substack.com/p/near-horizon) · [Regen Ink](https://nansel.substack.com/p/gwr-regen-ink)',
-           '## Tech stack',pic('stack-v2','Tech stack','https://nansel.online/#technical-case-study'),
-           '## Connect',pic('connect-v2','Connect and collaborate','mailto:nftthatt@gmail.com'),nav,
-           '<details>\n<summary><b>More GitHub stats · merge links and repository stars</b></summary>\n\n'+pic('trail-v2','Animated contribution trail',activityUrl)+'\n\n'+pic('month-v2','Last 31 days of GitHub activity',activityUrl)+'\n\n'+pic('calendar','Detailed contribution history',activityUrl)+'\n\n'+pic('history','Contributions by year',activityUrl)+'\n\n'+(merges||'No public external merges were returned.')+'\n\n**Most-starred owned repositories**\n\n'+(links(starsList)||'No stars were reported for owned public repositories.')+'\n\n</details>',
-           pic('footer-v2','Let’s build something useful','mailto:nftthatt@gmail.com'),
-           '<sub>Refreshed by GitHub Actions · checked '+date(now)+' UTC. Repository and PR details are public only. Calendar totals reflect what GitHub displays on the public profile.</sub>'
+           '## Tech stack',
+           img('stack','React, Next.js, TypeScript, Tailwind CSS, Git and Figma',extras[3][5]),
+           '## Connect',
+           ...pair(contact.map(([id,title,line,href])=>['contact-'+id,title+' — '+line,href])),
+           img('footer','Let’s build something useful — email Nansel','mailto:nftthatt@gmail.com'),
+           '<sub>Updated '+date(now)+' UTC by GitHub Actions. Contribution and streak cards use the '+recap.year+' profile calendar. PR and star totals are all-time public figures; languages are based on up to 16 recently pushed owned public source repositories.</sub>'
           ];
-          const newBoard=sections.join('\n\n');
-          
-          const begin='<!-- ACTIVITY:START -->',end='<!-- ACTIVITY:END -->';
-          const old=fs.readFileSync('README.md','utf8');
-          const next='<!-- Generated by the public profile workflow. -->\n\n'+begin+'\n'+newBoard+'\n'+end+'\n';
-          if(!next.includes('## Featured projects')||!next.includes('## GitHub activity'))throw Error('Missing profile sections');
-          for(const [name,xml] of output){if(!xml.endsWith('</svg>')||/NaN|undefined/.test(xml))throw Error('Invalid SVG '+name);}
-          if(fixture&&(!output[0][1].includes('Stars received')||stars!==3||!next.includes(begin)))throw Error('Fixture regression');
+          const next='<!-- Generated by the public profile workflow. -->\n\n'+sections.join('\n\n')+'\n';
+          if(new Set(outputCard.map(([name])=>name)).size!==outputCard.length||outputCard.length<23)throw Error('Missing or duplicate cards');
+          for(const [name,xml] of outputCard){if(!xml.endsWith('</svg>')||/NaN|undefined/.test(xml))throw Error('Invalid SVG '+name);}
+          if(fixture&&(!next.includes('3 stars received')||!next.includes('3 contributions in '+recap.year)))throw Error('Fixture regression');
           fs.mkdirSync(P,{recursive:true});
-          for(const [name,xml] of output)fs.writeFileSync(P+'/'+name,xml+'\n');
+          for(const [name,xml] of outputCard)fs.writeFileSync(P+'/'+name,xml+'\n');
           fs.writeFileSync('README.md',next);
-          console.log('Generated '+output.length+' local SVG files.');
+          console.log('Generated '+outputCard.length+' standalone cards.');
           DASHBOARD
           node "$RUNNER_TEMP/profile-dashboard.mjs"
       - name: Publish refreshed cards when data changed
