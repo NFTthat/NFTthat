@@ -45,3 +45,11 @@ test('every configured project, theme and linked image generates; fixtures remai
  for(const [rel,content] of files){if(rel.endsWith('.svg')){assert.match(content,/prefers-reduced-motion/);assert.doesNotMatch(content,/NaN|undefined|<script/);}}
  for(const [,f] of readme.matchAll(/(?:srcset|src)="(profile\/dist\/[^"]+)"/g)){assert.ok(files.has(f),f);}
 });
+
+test('contribution types, weekday distribution and public merge breakdown stay accurate',()=>{
+ const raw=fixture();raw.years[0].types={commits:12,prs:5,reviews:2,issues:1};
+ raw.byRepo={'example/repo':{merged:2,opened:3}};raw.byDay={'2026-12-26':2};raw.mergeCoverage=true;raw.languageRepoCount=1;
+ const s=derive(validate(raw));assert.equal(s.types.commits,12);assert.equal(s.weekday.reduce((a,b)=>a+b,0),s.last365);assert.equal(s.recentMerges,2);assert.equal(s.topRepos[0][1].merged,2);
+ const cfg=JSON.parse(fs.readFileSync(new URL('../data/profile.json',import.meta.url)));const tpl=fs.readFileSync(new URL('../templates/README.md',import.meta.url),'utf8');
+ const files=generate(cfg,raw,tpl);assert.match(files.get('profile/dist/activity-light.svg'),/Commits/);assert.match(files.get('profile/dist/upstream-dark.svg'),/example\/repo/);assert.match(files.get('profile/dist/calendar-light.svg'),/2 external PR merges/);assert.match(files.get('README.md'),/width="414"/);
+});

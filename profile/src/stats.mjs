@@ -24,6 +24,9 @@ export function validate(data,previous=null){
   let missing=0; for(let t=start;t<=Date.parse(data.collectedAt);t+=dayMS)if(!seen.has(dateOf(t)))missing++;
   require(missing<=8,'incomplete recent calendar');
   require(data.repos.every(r=>validCount(r.stargazers_count)&&typeof r.name==='string'&&/^https:\/\/github\.com\//.test(r.html_url)),'bad repository record');
+  require(data.years.every(y=>!y.types||['commits','prs','reviews','issues'].every(k=>validCount(y.types[k]))),'invalid contribution breakdown');
+  require(!data.byRepo||Object.values(data.byRepo).every(n=>validCount(n.opened)&&validCount(n.merged)),'invalid repository merge breakdown');
+  require(!data.byDay||Object.entries(data.byDay).every(([d,n])=>dayValid(d)&&validCount(n)),'invalid merge dates');
   require(data.byLang&&Object.values(data.byLang).every(validCount),'bad language data');
   require(Array.isArray(data.latest)&&data.latest.every(p=>/^https:\/\/github\.com\//.test(p.url)&&typeof p.title==='string'&&typeof p.repo==='string'&&dayValid(p.at.slice(0,10))),'invalid external merge');
   return data;
@@ -56,5 +59,10 @@ export function derive(raw){
   const languages=Object.entries(raw.byLang).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([name,n])=>({name,pct:bytes?n/bytes*100:0}));
   const rest=Math.max(0,100-sum(languages.map(l=>l.pct)));
   if(rest>.05&&languages.length)languages.push({name:'Other',pct:rest});
-  return {today,year:Number(today.slice(0,4)),total:sum(raw.years.map(y=>y.total)),last365:sum(recent.map(d=>d.contributionCount)),active:recent.filter(d=>d.contributionCount>0).length,observed:recent.length,yearTotal:raw.years.find(y=>String(y.year)===today.slice(0,4))?.total??0,...streaks(days,today),weeks,monthly,history:raw.years.map(y=>({year:y.year,total:y.total})).slice(-5),stars:sum(own.map(r=>r.stargazers_count)),repoCount:own.length,shipped,languages,all:raw.all,merged:raw.merged,external:raw.external,extAll:raw.extAll,latest:raw.latest,topStars:[...own].filter(r=>r.stargazers_count>0).sort((a,b)=>b.stargazers_count-a.stargazers_count).slice(0,5)};
+  const weekday=Array(7).fill(0);for(const d of recent)weekday[new Date(d.date+'T00:00:00Z').getUTCDay()]+=d.contributionCount;
+  const types=raw.years.every(y=>y.types)?Object.fromEntries(['commits','prs','reviews','issues'].map(k=>[k,sum(raw.years.map(y=>y.types[k]))])):null;
+  const topRepos=Object.entries(raw.byRepo??{}).filter(([,n])=>n.merged>0).sort((a,b)=>b[1].merged-a[1].merged);
+  const recentMerges=sum(Object.entries(raw.byDay??{}).filter(([d])=>d>=weeks[0].date&&d<=today).map(([,n])=>n));
+  const streak365=streaks(recent,today),peakDay=weekday.indexOf(Math.max(...weekday));
+  return {types,weekday,peakDay,streak365,topRepos,recentMerges,byDay:raw.byDay??{},mergeCoverage:raw.mergeCoverage??false,latestPush:raw.latestPush??null,followers:raw.user.followers??null,languageRepoCount:raw.languageRepoCount??null,refreshedAt:raw.refreshedAt??today,today,year:Number(today.slice(0,4)),total:sum(raw.years.map(y=>y.total)),last365:sum(recent.map(d=>d.contributionCount)),active:recent.filter(d=>d.contributionCount>0).length,observed:recent.length,yearTotal:raw.years.find(y=>String(y.year)===today.slice(0,4))?.total??0,...streaks(days,today),weeks,monthly,history:raw.years.map(y=>({year:y.year,total:y.total})).slice(-5),stars:sum(own.map(r=>r.stargazers_count)),repoCount:own.length,shipped,languages,all:raw.all,merged:raw.merged,external:raw.external,extAll:raw.extAll,latest:raw.latest,topStars:[...own].filter(r=>r.stargazers_count>0).sort((a,b)=>b.stargazers_count-a.stargazers_count).slice(0,5)};
 }

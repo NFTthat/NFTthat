@@ -1,5 +1,6 @@
 {
   "collectedAt": "2026-12-28",
+  "refreshedAt": "2026-12-28T13:33:03.576Z",
   "user": {
     "login": "NFTthat",
     "followers": 18,
@@ -12,7 +13,7 @@
       "description": "Config files for my GitHub profile.",
       "html_url": "https://github.com/NFTthat/NFTthat",
       "stargazers_count": 0,
-      "pushed_at": "2026-12-28T12:45:19Z",
+      "pushed_at": "2026-12-28T13:32:49Z",
       "fork": false,
       "language": "JavaScript"
     },
@@ -2037,7 +2038,13 @@
           "weekday": 0,
           "contributionCount": 0
         }
-      ]
+      ],
+      "types": {
+        "commits": 0,
+        "prs": 0,
+        "reviews": 0,
+        "issues": 0
+      }
     },
     {
       "year": 2024,
@@ -3874,7 +3881,13 @@
           "contributionCount": 0
         }
       ],
-      "source": "profile"
+      "source": "profile",
+      "types": {
+        "commits": 17,
+        "prs": 0,
+        "reviews": 0,
+        "issues": 2
+      }
     },
     {
       "year": 2025,
@@ -5706,11 +5719,17 @@
           "contributionCount": 0
         }
       ],
-      "source": "profile"
+      "source": "profile",
+      "types": {
+        "commits": 9,
+        "prs": 0,
+        "reviews": 0,
+        "issues": 5
+      }
     },
     {
       "year": 2026,
-      "total": 180,
+      "total": 181,
       "days": [
         {
           "date": "2026-01-04",
@@ -6230,7 +6249,7 @@
         {
           "date": "2026-12-28",
           "weekday": 1,
-          "contributionCount": 5
+          "contributionCount": 6
         },
         {
           "date": "2026-01-06",
@@ -7523,7 +7542,13 @@
           "contributionCount": 0
         }
       ],
-      "source": "profile"
+      "source": "profile",
+      "types": {
+        "commits": 78,
+        "prs": 18,
+        "reviews": 0,
+        "issues": 0
+      }
     }
   ],
   "all": 18,
@@ -7534,30 +7559,35 @@
     {
       "title": "docs: set the documentation project name to CollectOSS",
       "url": "https://github.com/chaoss/CollectOSS/pull/628",
+      "number": 628,
       "repo": "chaoss/CollectOSS",
       "at": "2026-12-17T07:37:22Z"
     },
     {
       "title": "feat: add Giveth donation button to the TAS homepage",
       "url": "https://github.com/Greenpill9ja/tas-website/pull/22",
+      "number": 22,
       "repo": "Greenpill9ja/tas-website",
       "at": "2026-12-15T19:52:01Z"
     },
     {
       "title": "production",
       "url": "https://github.com/Greenpill9ja/tas-website/pull/21",
+      "number": 21,
       "repo": "Greenpill9ja/tas-website",
       "at": "2026-12-11T20:50:24Z"
     },
     {
       "title": "Add TAS component reference, partner resources and Giveth button",
       "url": "https://github.com/Greenpill9ja/tas-website/pull/20",
+      "number": 20,
       "repo": "Greenpill9ja/tas-website",
       "at": "2026-12-11T10:52:24Z"
     },
     {
       "title": "Add TAS brand identity page and mobile carousels",
       "url": "https://github.com/Greenpill9ja/tas-website/pull/19",
+      "number": 19,
       "repo": "Greenpill9ja/tas-website",
       "at": "2026-12-01T12:02:52Z"
     }
@@ -7572,5 +7602,43 @@
     "PLpgSQL": 440,
     "Python": 59812,
     "Jinja": 1294
+  },
+  "languageRepoCount": 7,
+  "byRepo": {
+    "chaoss/collectoss-website": {
+      "opened": 1,
+      "merged": 0
+    },
+    "chaoss/CollectOSS": {
+      "opened": 1,
+      "merged": 1
+    },
+    "Greenpill9ja/tas-website": {
+      "opened": 16,
+      "merged": 16
+    }
+  },
+  "byDay": {
+    "2026-12-17": 1,
+    "2026-12-15": 1,
+    "2026-12-11": 2,
+    "2026-12-01": 1,
+    "2026-11-24": 2,
+    "2026-11-23": 1,
+    "2026-11-18": 1,
+    "2026-11-17": 1,
+    "2026-11-01": 2,
+    "2026-10-09": 1,
+    "2026-09-28": 1,
+    "2026-09-18": 1,
+    "2026-08-11": 1,
+    "2026-07-22": 1
+  },
+  "mergeCoverage": true,
+  "latestPush": {
+    "repo": "NFTthat/portfolio",
+    "at": "2026-05-23T23:34:32Z",
+    "message": ".",
+    "url": "https://github.com/NFTthat/portfolio/commit/1bcc396bd84f5ab5aaf6d75ef410c355c84520bd"
   }
 }

@@ -6,18 +6,6 @@
 
 [Portfolio]({{site}}) · [Résumé]({{cv}}) · [LinkedIn]({{linkedin}}) · [Email]({{email}})
 
-Frontend engineering · Product design · Developer communities
-
-{{now}}
-
-</div>
-
-## Selected work
-
-<div align="center">
-
-{{projects}}
-
 </div>
 
 ## GitHub activity
@@ -26,15 +14,15 @@ Frontend engineering · Product design · Developer communities
 
 {{overview}}
 
+{{breakdown}}
+
 {{calendar}}
 
 {{monthly}}
 
-{{breakdown}}
-
 {{pulls}}
 
-{{merges}}
+{{upstream}}
 
 </div>
 
@@ -48,6 +36,22 @@ Frontend engineering · Product design · Developer communities
 {{starList}}
 
 </details>
+
+## Currently
+
+<div align="center">
+
+{{now}}
+
+</div>
+
+## Selected work
+
+<div align="center">
+
+{{projects}}
+
+</div>
 
 ## Public repositories · recently pushed
 
@@ -71,6 +75,6 @@ Frontend engineering · Product design · Developer communities
 
 {{contacts}}
 
-<sub>Automatically refreshed every 3 hours by GitHub Actions · snapshot: {{updated}} UTC. Contribution figures reflect GitHub's profile-visible calendar; PR and star totals are all-time public figures; languages use up to 16 recently pushed owned public source repositories. The current month may be incomplete.</sub>
+<sub>Automatically refreshed every 3 hours · snapshot: {{updated}} UTC. Calendar totals reflect profile-visible contributions; activity types are API-visible and may not sum to the calendar. PRs and stars are all-time public figures; languages use GitHub Linguist bytes from owned, non-fork, non-archived public repositories (excluding the profile repo). Current month may be incomplete.</sub>
 
 </div>

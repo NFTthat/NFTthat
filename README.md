@@ -2,25 +2,9 @@
 
 <div align="center">
 
-<a href="https://nansel.online/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/identity-dark.svg"><img src="profile/dist/identity-light.svg" width="100%" alt="Nansel Rimsah — Product-minded software builder in Abuja, Nigeria; Open to remote roles and contracts"></picture></a>
+<a href="https://nansel.online/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/identity-dark.svg"><img src="profile/dist/identity-light.svg" width="840" alt="Nansel Rimsah — Product-minded software builder in Abuja, Nigeria; Open to remote roles and contracts"></picture></a>
 
 [Portfolio](https://nansel.online/) · [Résumé](https://nansel.online/assets/documents/Nansel-Rimsah-CV.pdf) · [LinkedIn](https://www.linkedin.com/in/nansel/) · [Email](mailto:nftthatt@gmail.com)
-
-Frontend engineering · Product design · Developer communities
-
-<a href="https://nansel.online/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/now-dark.svg"><img src="profile/dist/now-light.svg" width="100%" alt="Building: Tech &amp; Sun — solar-powered hubs and website; Contributing: Green Goods — product, brand and community; Learning: CS50x — computer science foundations; Independent builds: TournaPay · Portal One · Ervyn (prototypes)"></picture></a>
-
-</div>
-
-## Selected work
-
-<div align="center">
-
-<a href="https://nansel.online/project-tech-and-sun.html"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/work-tech-sun-dark.svg"><img src="profile/dist/work-tech-sun-light.svg" width="48%" alt="Tech &amp; Sun — Founding contributor; Built the website from scratch. Solar-powered hubs and community. (Active)"></picture></a>&nbsp;<a href="https://nansel.online/#green-goods"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/work-green-goods-dark.svg"><img src="profile/dist/work-green-goods-light.svg" width="48%" alt="Green Goods — Core team; Initial brand identity and rollout; marketing and community onboarding. (Active)"></picture></a>
-
-<a href="https://nansel.online/#dev-guild"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/work-dev-guild-dark.svg"><img src="profile/dist/work-dev-guild-light.svg" width="48%" alt="Greenpill Dev Guild — Brand &amp; media; Brand identity, public-goods media and community storytelling. (Contribution)"></picture></a>&nbsp;<a href="https://nansel.online/#oakchain"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/work-oakchain-dark.svg"><img src="profile/dist/work-oakchain-light.svg" width="48%" alt="OakChain — Co-founder; Website and educational platform. Making learning more accessible. (Built)"></picture></a>
-
-<a href="https://workfolios.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/work-workfolios-dark.svg"><img src="profile/dist/work-workfolios-light.svg" width="48%" alt="Workfolios — Founder / builder; Project and portfolio system. Public prototype. (Prototype)"></picture></a>&nbsp;<a href="https://nansel.online/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/work-portfolio-dark.svg"><img src="profile/dist/work-portfolio-light.svg" width="48%" alt="Nansel.online — Personal portfolio; Interactive website with selected work, technical case studies and résumé. (Live)"></picture></a>
 
 </div>
 
@@ -28,17 +12,17 @@ Frontend engineering · Product design · Developer communities
 
 <div align="center">
 
-<a href="https://github.com/NFTthat?tab=overview&amp;from=2025-12-29&amp;to=2026-12-28"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/activity-dark.svg"><img src="profile/dist/activity-light.svg" width="48%" alt="Contributions · last 365 days: 184 — profile-visible contributions; 2026: 180 contributions so far"></picture></a>&nbsp;<a href="https://github.com/NFTthat?tab=overview&amp;from=2025-12-29&amp;to=2026-12-28"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/streak-dark.svg"><img src="profile/dist/streak-light.svg" width="48%" alt="Streak · current: 1 — consecutive active days; 75 active days in 365 days · best 8 days"></picture></a>
+<a href="https://github.com/NFTthat?tab=overview&amp;from=2025-12-29&amp;to=2026-12-28"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/activity-dark.svg"><img src="profile/dist/activity-light.svg" width="414" alt="288 all-time profile contributions; 185 in 365 days; Commits: 104; Pull requests: 18; Code reviews: 0; Issues: 7; Stars earned: 0; Followers: 18"></picture></a> <a href="https://github.com/NFTthat?tab=overview&amp;from=2025-12-29&amp;to=2026-12-28"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/streak-dark.svg"><img src="profile/dist/streak-light.svg" width="414" alt="1-day streak, 75 active days out of 365, longest 8 all-time, 8 in 365 days; busiest Tue; Sun 15, Mon 28, Tue 50, Wed 23, Thu 17, Fri 33, Sat 19"></picture></a>
 
-<a href="https://github.com/NFTthat?tab=overview&amp;from=2025-12-29&amp;to=2026-12-28"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/calendar-dark.svg"><img src="profile/dist/calendar-light.svg" width="100%" alt="184 profile contributions in trailing 365 days; 75 active days"></picture></a>
+<a href="https://github.com/NFTthat?tab=overview"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/history-dark.svg"><img src="profile/dist/history-light.svg" width="414" alt="Contribution totals by year: 2023 4; 2024 54; 2025 49; 2026 181"></picture></a> <a href="https://github.com/NFTthat?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/languages-dark.svg"><img src="profile/dist/languages-light.svg" width="414" alt="Source language bytes: TypeScript 68.0%; HTML 14.7%; Python 9.6%; CSS 4.7%; JavaScript 1.8%; Shell 0.5%; Other 0.5% across 7 repositories"></picture></a>
 
-<a href="https://github.com/NFTthat?tab=overview&amp;from=2025-12-29&amp;to=2026-12-28"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/monthly-dark.svg"><img src="profile/dist/monthly-light.svg" width="100%" alt="Monthly contributions: 2026-01 7; 2026-02 7; 2026-03 9; 2026-04 0; 2026-05 11; 2026-06 0; 2026-07 6; 2026-08 9; 2026-09 19; 2026-10 40; 2026-11 34; 2026-12 38"></picture></a>
+<a href="https://github.com/NFTthat?tab=overview&amp;from=2025-12-29&amp;to=2026-12-28"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/calendar-dark.svg"><img src="profile/dist/calendar-light.svg" width="840" alt="185 profile contributions in trailing 365 days; 75 active days; 17 external PR merges"></picture></a>
 
-<a href="https://github.com/NFTthat?tab=overview"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/history-dark.svg"><img src="profile/dist/history-light.svg" width="48%" alt="Contribution totals by year: 2023 4; 2024 54; 2025 49; 2026 180"></picture></a>&nbsp;<a href="https://github.com/NFTthat?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/languages-dark.svg"><img src="profile/dist/languages-light.svg" width="48%" alt="Public source language shares: TypeScript 68.0%; HTML 14.7%; Python 9.6%; CSS 4.7%; JavaScript 1.8%; Shell 0.5%; Other 0.5%"></picture></a>
+<a href="https://github.com/NFTthat?tab=overview&amp;from=2025-12-29&amp;to=2026-12-28"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/monthly-dark.svg"><img src="profile/dist/monthly-light.svg" width="840" alt="Monthly contributions: 2026-01 7; 2026-02 7; 2026-03 9; 2026-04 0; 2026-05 11; 2026-06 0; 2026-07 6; 2026-08 9; 2026-09 19; 2026-10 40; 2026-11 34; 2026-12 39"></picture></a>
 
-<a href="https://github.com/search?q=author%3ANFTthat%20is%3Apr%20is%3Apublic%20&amp;type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/pulls-dark.svg"><img src="profile/dist/pulls-light.svg" width="100%" alt="18 public PRs opened; 17 merged; 17 merged in other accounts"></picture></a>
+<a href="https://github.com/search?q=author%3ANFTthat%20is%3Apr%20is%3Apublic%20&amp;type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/pulls-dark.svg"><img src="profile/dist/pulls-light.svg" width="840" alt="18 public PRs opened; 17 merged; 17 merged in other accounts"></picture></a>
 
-<a href="https://github.com/search?q=author%3ANFTthat%20is%3Apr%20is%3Apublic%20is%3Amerged%20-user%3ANFTthat&amp;type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/merges-dark.svg"><img src="profile/dist/merges-light.svg" width="100%" alt="Recent external merges: docs: set the documentation project name to CollectOSS (chaoss/CollectOSS); feat: add Giveth donation button to the TAS homepage (Greenpill9ja/tas-website); production (Greenpill9ja/tas-website); Add TAS component reference, partner resources and Giveth button (Greenpill9ja/tas-website); Add TAS brand identity page and mobile carousels (Greenpill9ja/tas-website)"></picture></a>
+<a href="https://github.com/search?q=author%3ANFTthat%20is%3Apr%20is%3Apublic%20is%3Amerged%20-user%3ANFTthat&amp;type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/upstream-dark.svg"><img src="profile/dist/upstream-light.svg" width="414" alt="17 external merges; 18 opened; 94% merge rate; Greenpill9ja/tas-website 16/16; chaoss/CollectOSS 1/1"></picture></a> <a href="https://github.com/search?q=author%3ANFTthat%20is%3Apr%20is%3Apublic%20is%3Amerged%20-user%3ANFTthat&amp;type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/merges-dark.svg"><img src="profile/dist/merges-light.svg" width="414" alt="Latest external merges: docs: set the documentation project name to CollectOSS (chaoss/CollectOSS #628 · 2026-12-17); feat: add Giveth donation button to the TAS homepage (Greenpill9ja/tas-website #22 · 2026-12-15); production (Greenpill9ja/tas-website #21 · 2026-12-11); Add TAS component reference, partner resources and Giveth button (Greenpill9ja/tas-website #20 · 2026-12-11); Add TAS brand identity page and mobile carousels (Greenpill9ja/tas-website #19 · 2026-12-01)"></picture></a>
 
 </div>
 
@@ -51,29 +35,49 @@ Frontend engineering · Product design · Developer communities
 - [Add TAS component reference, partner resources and Giveth button](https://github.com/Greenpill9ja/tas-website/pull/20) · Greenpill9ja/tas-website · 2026-12-11
 - [Add TAS brand identity page and mobile carousels](https://github.com/Greenpill9ja/tas-website/pull/19) · Greenpill9ja/tas-website · 2026-12-01
 
-<a href="https://github.com/NFTthat?tab=repositories&amp;sort=stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/stars-dark.svg"><img src="profile/dist/stars-light.svg" width="100%" alt="Stars · public repos: 0 — stars received; 8 owned public repositories"></picture></a>
+<a href="https://github.com/NFTthat?tab=repositories&amp;sort=stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/stars-dark.svg"><img src="profile/dist/stars-light.svg" width="414" alt="Stars · public repos: 0 — stars received; 8 owned public repositories"></picture></a>
 
 No stars reported for owned public repositories.
 
 </details>
 
+## Currently
+
+<div align="center">
+
+<a href="https://nansel.online/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/now-dark.svg"><img src="profile/dist/now-light.svg" width="414" alt="Building: Tech &amp; Sun — solar-powered hubs and website; Contributing: Green Goods — product, brand and community; Learning: CS50x — computer science foundations; Independent builds: TournaPay · Portal One · Ervyn (prototypes); Availability: Open to remote roles and contracts; Latest authored commit: NFTthat/portfolio · . · 2026-05-23T23:34:32Z"></picture></a>
+
+</div>
+
+## Selected work
+
+<div align="center">
+
+<a href="https://nansel.online/project-tech-and-sun.html"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/work-tech-sun-dark.svg"><img src="profile/dist/work-tech-sun-light.svg" width="414" alt="Tech &amp; Sun — Founding contributor; Built the website from scratch. Solar-powered hubs and community. (Active)"></picture></a> <a href="https://nansel.online/#green-goods"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/work-green-goods-dark.svg"><img src="profile/dist/work-green-goods-light.svg" width="414" alt="Green Goods — Core team; Initial brand identity and rollout; marketing and community onboarding. (Active)"></picture></a>
+
+<a href="https://nansel.online/#dev-guild"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/work-dev-guild-dark.svg"><img src="profile/dist/work-dev-guild-light.svg" width="414" alt="Greenpill Dev Guild — Brand &amp; media; Brand identity, public-goods media and community storytelling. (Contribution)"></picture></a> <a href="https://nansel.online/#oakchain"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/work-oakchain-dark.svg"><img src="profile/dist/work-oakchain-light.svg" width="414" alt="OakChain — Co-founder; Website and educational platform. Making learning more accessible. (Built)"></picture></a>
+
+<a href="https://workfolios.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/work-workfolios-dark.svg"><img src="profile/dist/work-workfolios-light.svg" width="414" alt="Workfolios — Founder / builder; Project and portfolio system. Public prototype. (Prototype)"></picture></a> <a href="https://nansel.online/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/work-portfolio-dark.svg"><img src="profile/dist/work-portfolio-light.svg" width="414" alt="Nansel.online — Personal portfolio; Interactive website with selected work, technical case studies and résumé. (Live)"></picture></a>
+
+</div>
+
 ## Public repositories · recently pushed
 
 <div align="center">
 
-<a href="https://github.com/NFTthat/portfolio"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/repo-0-dark.svg"><img src="profile/dist/repo-0-light.svg" width="48%" alt="portfolio — Public repository; last pushed 2026-05-23"></picture></a>&nbsp;<a href="https://github.com/NFTthat/suture"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/repo-1-dark.svg"><img src="profile/dist/repo-1-light.svg" width="48%" alt="suture — The log surgeon you need :::**:::; last pushed 2026-02-14"></picture></a>
+<a href="https://github.com/NFTthat/portfolio"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/repo-0-dark.svg"><img src="profile/dist/repo-0-light.svg" width="414" alt="portfolio — Public repository; last pushed 2026-05-23"></picture></a> <a href="https://github.com/NFTthat/suture"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/repo-1-dark.svg"><img src="profile/dist/repo-1-light.svg" width="414" alt="suture — The log surgeon you need :::**:::; last pushed 2026-02-14"></picture></a>
 
-<a href="https://github.com/NFTthat/workfolio-manager-system"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/repo-2-dark.svg"><img src="profile/dist/repo-2-light.svg" width="48%" alt="workfolio-manager-system — Public repository; last pushed 2026-02-02"></picture></a>&nbsp;<a href="https://github.com/NFTthat/javascript"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/repo-3-dark.svg"><img src="profile/dist/repo-3-light.svg" width="48%" alt="javascript — Public repository; last pushed 2025-10-17"></picture></a>
+<a href="https://github.com/NFTthat/workfolio-manager-system"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/repo-2-dark.svg"><img src="profile/dist/repo-2-light.svg" width="414" alt="workfolio-manager-system — Public repository; last pushed 2026-02-02"></picture></a> <a href="https://github.com/NFTthat/javascript"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/repo-3-dark.svg"><img src="profile/dist/repo-3-light.svg" width="414" alt="javascript — Public repository; last pushed 2025-10-17"></picture></a>
 
-<a href="https://github.com/NFTthat/Chaos-theory-visualizer-"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/repo-4-dark.svg"><img src="profile/dist/repo-4-light.svg" width="48%" alt="Chaos-theory-visualizer- — A 3d data visualization engine ; last pushed 2025-09-17"></picture></a>&nbsp;<a href="https://github.com/NFTthat/Lesson-1"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/repo-5-dark.svg"><img src="profile/dist/repo-5-light.svg" width="48%" alt="Lesson-1 — Learning HTML (Ending Project); last pushed 2024-10-11"></picture></a>
+<a href="https://github.com/NFTthat/Chaos-theory-visualizer-"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/repo-4-dark.svg"><img src="profile/dist/repo-4-light.svg" width="414" alt="Chaos-theory-visualizer- — A 3d data visualization engine ; last pushed 2025-09-17"></picture></a> <a href="https://github.com/NFTthat/Lesson-1"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/repo-5-dark.svg"><img src="profile/dist/repo-5-light.svg" width="414" alt="Lesson-1 — Learning HTML (Ending Project); last pushed 2024-10-11"></picture></a>
 
-<a href="https://nansel.online/#technical-case-study"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/toolkit-dark.svg"><img src="profile/dist/toolkit-light.svg" width="100%" alt="Engineering: React · Next.js · TypeScript · Tailwind CSS; Product &amp; design: Figma · Design systems · UI/UX; Delivery: Git · GitHub Actions · Integrations"></picture></a>
+<a href="https://nansel.online/#technical-case-study"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/toolkit-dark.svg"><img src="profile/dist/toolkit-light.svg" width="840" alt="Engineering: React · Next.js · TypeScript · Tailwind CSS; Product &amp; design: Figma · Design systems · UI/UX; Delivery: Git · GitHub Actions · Integrations"></picture></a>
 
 </div>
 
 ## Writing
 
-<a href="https://nansel.substack.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/writing-dark.svg"><img src="profile/dist/writing-light.svg" width="100%" alt="Diverse Perspectives — What I&apos;m building and what I&apos;m learning from growing food."></picture></a>
+<a href="https://nansel.substack.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/writing-dark.svg"><img src="profile/dist/writing-light.svg" width="840" alt="Diverse Perspectives — What I&apos;m building and what I&apos;m learning from growing food."></picture></a>
 
 [The Near Perspective](https://nansel.substack.com/p/near-horizon) · [Regen Ink](https://nansel.substack.com/p/gwr-regen-ink)
 
@@ -81,12 +85,12 @@ No stars reported for owned public repositories.
 
 <div align="center">
 
-<a href="https://nansel.online/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/contact-0-dark.svg"><img src="profile/dist/contact-0-light.svg" width="48%" alt="Portfolio — nansel.online"></picture></a>&nbsp;<a href="https://nansel.online/assets/documents/Nansel-Rimsah-CV.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/contact-1-dark.svg"><img src="profile/dist/contact-1-light.svg" width="48%" alt="Résumé — Download PDF"></picture></a>
+<a href="https://nansel.online/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/contact-0-dark.svg"><img src="profile/dist/contact-0-light.svg" width="414" alt="Portfolio — nansel.online"></picture></a> <a href="https://nansel.online/assets/documents/Nansel-Rimsah-CV.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/contact-1-dark.svg"><img src="profile/dist/contact-1-light.svg" width="414" alt="Résumé — Download PDF"></picture></a>
 
-<a href="https://www.linkedin.com/in/nansel/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/contact-2-dark.svg"><img src="profile/dist/contact-2-light.svg" width="48%" alt="LinkedIn — /in/nansel"></picture></a>&nbsp;<a href="mailto:nftthatt@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/contact-3-dark.svg"><img src="profile/dist/contact-3-light.svg" width="48%" alt="Email — Get in touch"></picture></a>
+<a href="https://www.linkedin.com/in/nansel/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/contact-2-dark.svg"><img src="profile/dist/contact-2-light.svg" width="414" alt="LinkedIn — /in/nansel"></picture></a> <a href="mailto:nftthatt@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/contact-3-dark.svg"><img src="profile/dist/contact-3-light.svg" width="414" alt="Email — Get in touch"></picture></a>
 
-<a href="https://x.com/NanselRim"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/contact-4-dark.svg"><img src="profile/dist/contact-4-light.svg" width="48%" alt="X — @NanselRim"></picture></a>&nbsp;<a href="https://nansel.substack.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/contact-5-dark.svg"><img src="profile/dist/contact-5-light.svg" width="48%" alt="Substack — Diverse Perspectives"></picture></a>
+<a href="https://x.com/NanselRim"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/contact-4-dark.svg"><img src="profile/dist/contact-4-light.svg" width="414" alt="X — @NanselRim"></picture></a> <a href="https://nansel.substack.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/contact-5-dark.svg"><img src="profile/dist/contact-5-light.svg" width="414" alt="Substack — Diverse Perspectives"></picture></a>
 
-<sub>Automatically refreshed every 3 hours by GitHub Actions · snapshot: 2026-12-28 UTC. Contribution figures reflect GitHub's profile-visible calendar; PR and star totals are all-time public figures; languages use up to 16 recently pushed owned public source repositories. The current month may be incomplete.</sub>
+<sub>Automatically refreshed every 3 hours · snapshot: 2026-12-28 13:33 UTC. Calendar totals reflect profile-visible contributions; activity types are API-visible and may not sum to the calendar. PRs and stars are all-time public figures; languages use GitHub Linguist bytes from owned, non-fork, non-archived public repositories (excluding the profile repo). Current month may be incomplete.</sub>
 
 </div>
