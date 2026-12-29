@@ -1,6 +1,6 @@
 {
   "collectedAt": "2026-12-29",
-  "refreshedAt": "2026-12-29T07:37:24.702Z",
+  "refreshedAt": "2026-12-29T17:29:44.793Z",
   "user": {
     "login": "NFTthat",
     "followers": 18,
@@ -13,7 +13,7 @@
       "description": "Config files for my GitHub profile.",
       "html_url": "https://github.com/NFTthat/NFTthat",
       "stargazers_count": 0,
-      "pushed_at": "2026-12-28T22:54:55Z",
+      "pushed_at": "2026-12-29T07:37:32Z",
       "fork": false,
       "language": "JavaScript"
     },
@@ -5729,7 +5729,7 @@
     },
     {
       "year": 2026,
-      "total": 184,
+      "total": 188,
       "days": [
         {
           "date": "2026-01-04",
@@ -6509,7 +6509,7 @@
         {
           "date": "2026-12-29",
           "weekday": 2,
-          "contributionCount": 0
+          "contributionCount": 4
         },
         {
           "date": "2026-01-07",
@@ -7549,18 +7549,32 @@
       ],
       "source": "profile",
       "types": {
-        "commits": 81,
-        "prs": 18,
+        "commits": 83,
+        "prs": 20,
         "reviews": 0,
         "issues": 0
       }
     }
   ],
-  "all": 18,
-  "merged": 17,
-  "external": 17,
-  "extAll": 18,
+  "all": 20,
+  "merged": 19,
+  "external": 19,
+  "extAll": 20,
   "latest": [
+    {
+      "title": "Giveth Donation",
+      "url": "https://github.com/Greenpill9ja/tas-website/pull/24",
+      "number": 24,
+      "repo": "Greenpill9ja/tas-website",
+      "at": "2026-12-29T15:26:33Z"
+    },
+    {
+      "title": "Refine Giveth panel and stabilize Impact smoke tests",
+      "url": "https://github.com/Greenpill9ja/tas-website/pull/23",
+      "number": 23,
+      "repo": "Greenpill9ja/tas-website",
+      "at": "2026-12-29T14:57:16Z"
+    },
     {
       "title": "docs: set the documentation project name to CollectOSS",
       "url": "https://github.com/chaoss/CollectOSS/pull/628",
@@ -7581,20 +7595,6 @@
       "number": 21,
       "repo": "Greenpill9ja/tas-website",
       "at": "2026-12-11T20:50:24Z"
-    },
-    {
-      "title": "Add TAS component reference, partner resources and Giveth button",
-      "url": "https://github.com/Greenpill9ja/tas-website/pull/20",
-      "number": 20,
-      "repo": "Greenpill9ja/tas-website",
-      "at": "2026-12-11T10:52:24Z"
-    },
-    {
-      "title": "Add TAS brand identity page and mobile carousels",
-      "url": "https://github.com/Greenpill9ja/tas-website/pull/19",
-      "number": 19,
-      "repo": "Greenpill9ja/tas-website",
-      "at": "2026-12-01T12:02:52Z"
     }
   ],
   "byLang": {
@@ -7610,6 +7610,10 @@
   },
   "languageRepoCount": 7,
   "byRepo": {
+    "Greenpill9ja/tas-website": {
+      "opened": 18,
+      "merged": 18
+    },
     "chaoss/collectoss-website": {
       "opened": 1,
       "merged": 0
@@ -7617,13 +7621,10 @@
     "chaoss/CollectOSS": {
       "opened": 1,
       "merged": 1
-    },
-    "Greenpill9ja/tas-website": {
-      "opened": 16,
-      "merged": 16
     }
   },
   "byDay": {
+    "2026-12-29": 2,
     "2026-12-17": 1,
     "2026-12-15": 1,
     "2026-12-11": 2,
