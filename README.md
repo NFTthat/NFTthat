@@ -109,6 +109,6 @@ No stars reported for owned public repositories.
 
 <a href="https://x.com/NanselRim"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/contact-4-dark-eba587223247.svg"><img src="profile/dist/contact-4-light-760dfa1709ed.svg" width="414" alt="X — @NanselRim"></picture></a> <a href="https://nansel.substack.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/contact-5-dark-1f346056e2ad.svg"><img src="profile/dist/contact-5-light-1d85483e3d08.svg" width="414" alt="Substack — Diverse Perspectives"></picture></a>
 
-<sub>Automatically refreshed every 3 hours · snapshot: 2026-12-30 07:07 UTC. Calendar totals reflect profile-visible contributions; activity types are API-visible and may not sum to the calendar. PRs and stars are all-time public figures; languages use GitHub Linguist bytes from owned, non-fork, non-archived public repositories (excluding the profile repo). Current month may be incomplete.</sub>
+<sub>Automatically refreshed every 3 hours · snapshot: 2026-12-30 17:15 UTC. Calendar totals reflect profile-visible contributions; activity types are API-visible and may not sum to the calendar. PRs and stars are all-time public figures; languages use GitHub Linguist bytes from owned, non-fork, non-archived public repositories (excluding the profile repo). Current month may be incomplete.</sub>
 
 </div>
